@@ -1,0 +1,23 @@
+/* Transizioni di base */
+.fade-transition {
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out, filter 0.25s ease-out;
+}
+
+/* View Transitions API (miglioramento progressivo) */
+@view-transition {
+  navigation: auto;
+}
+
+/* Rispetto per prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  @view-transition {
+    navigation: none;
+  }
+}

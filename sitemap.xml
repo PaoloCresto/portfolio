@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- SEGNAPOSTO: DA FORNIRE (Icone mancanti) -->
+  <symbol id="icon-email" viewBox="0 0 24 24">
+    <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
+    <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">EMAIL</text>
+  </symbol>
+  <symbol id="icon-location" viewBox="0 0 24 24">
+    <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
+    <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">LOC</text>
+  </symbol>
+  <symbol id="icon-audio-on" viewBox="0 0 24 24">
+    <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
+    <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">AUDIO ON</text>
+  </symbol>
+  <symbol id="icon-audio-off" viewBox="0 0 24 24">
+    <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
+    <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">AUDIO OFF</text>
+  </symbol>
+  <symbol id="icon-ai" viewBox="0 0 24 24">
+    <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
+    <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">Ai</text>
+  </symbol>
+  <symbol id="icon-ps" viewBox="0 0 24 24">
+    <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
+    <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">Ps</text>
+  </symbol>
+  <symbol id="icon-id" viewBox="0 0 24 24">
+    <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
+    <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">Id</text>
+  </symbol>
+  
+  <!-- SIMBOLI GEOMETRICI ELEMENTARI (Realizzati come da istruzioni) -->
+  <symbol id="icon-play" viewBox="0 0 24 24">
+    <path d="M8 5v14l11-7z" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-pause" viewBox="0 0 24 24">
+    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-x" viewBox="0 0 24 24">
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-triangle-down" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+  </symbol>
+  
+  <!-- NOTA: Le icone di navigazione (AboutMe, Collaborations, Contacts, Experiences, Projects, Skills, coding) devono essere inserite qui copiando i path dai file SVG forniti nella cartella assets/icons/ -->
+</svg>

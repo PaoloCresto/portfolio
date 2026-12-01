@@ -1,0 +1,33 @@
+:root {
+  /* Colori approvati */
+  --c-orange: #ef5b01;
+  --c-orange-light: #ff751f;
+  --c-crimson: #bc0148;
+  --c-crimson-dark: #95031b;
+  --c-brown: #562000;
+  --c-white: #feffff;
+
+  /* Unità di scena Desktop (fallback) */
+  --u: min(100vw / 1440, 100vh / 810);
+}
+
+@supports (height: 100dvh) {
+  :root {
+    /* Unità di scena Desktop (moderno) */
+    --u: min(100vw / 1440, 100dvh / 810);
+  }
+}
+
+@media (orientation: portrait) {
+  :root {
+    /* Unità di scena Mobile (fallback) */
+    --u: min(100vw / 810, 100vh / 1440);
+  }
+  
+  @supports (height: 100dvh) {
+    :root {
+      /* Unità di scena Mobile (moderno) */
+      --u: min(100vw / 810, 100dvh / 1440);
+    }
+  }
+}
