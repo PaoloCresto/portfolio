@@ -29,20 +29,72 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Vai al contenuto</a>
 
-  <!-- Sprite SVG Inline -->
-  <!-- (Inserire qui il contenuto di assets/icons/sprite.svg o referenziarlo via <use>) -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-    <!-- ... contenuto sprite ... -->
-  </svg>
+  <!-- Sfondo responsivo -->
+  <picture class="bg-responsive">
+    <source media="(orientation: portrait)" srcset="assets/img/bg/sfondo-mobile.webp">
+    <img src="assets/img/bg/sfondo.webp" alt="" fetchpriority="high" width="1376" height="768">
+  </picture>
 
-  <main id="main-content">
-    <!-- Il contenuto specifico della Home andrà qui (F1) -->
-    <h1>PAOLO CRESTO</h1>
-    <p>BRAND & DIGITAL DESIGNER</p>
+  <main id="main-content" class="home">
+    <!-- Contenitore principale con proporzione fissa -->
+    <div class="home__container">
+      
+      <!-- Titolo PAOLO CRESTO -->
+      <h1 class="home__title">
+        <span class="home__title-first">PAOLO</span>
+        <span class="home__title-last">CRESTO</span>
+      </h1>
+
+      <!-- Tagline -->
+      <p class="home__tagline">BRAND & DIGITAL DESIGNER</p>
+
+      <!-- Linee decorative SVG -->
+      <svg class="home__lines" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <!-- Linea orizzontale superiore -->
+        <line x1="100" y1="280" x2="1340" y2="280" stroke="#feffff" stroke-width="2"/>
+        <!-- Linea orizzontale inferiore -->
+        <line x1="100" y1="520" x2="1340" y2="520" stroke="#feffff" stroke-width="2"/>
+      </svg>
+
+      <!-- Pillole di navigazione -->
+      <nav class="home__nav" aria-label="Navigazione principale">
+        <a href="skills/" class="pill pill--skills">SKILLS</a>
+        <a href="projects/" class="pill pill--projects">PROJECTS</a>
+        <a href="experiences/" class="pill pill--experiences">EXPERIENCES</a>
+        <a href="collaborations/" class="pill pill--collaborations">COLLABORATIONS</a>
+        <a href="contacts/" class="pill pill--contacts">CONTACTS</a>
+        
+        <!-- Triangolo ABOUT ME (link alla pagina about-me) -->
+        <a href="about-me/" class="home__triangle" aria-label="About Me">
+          <svg class="home__triangle-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <polygon points="100,20 180,180 20,180" fill="currentColor"/>
+          </svg>
+          <span class="home__triangle-text">ABOUT ME</span>
+          <span class="home__triangle-logo" aria-hidden="true">
+            <!-- Logo PC placeholder -->
+            <svg viewBox="0 0 100 100">
+              <text x="50" y="70" font-size="60" font-weight="900" text-anchor="middle" fill="currentColor">PC</text>
+            </svg>
+          </span>
+        </a>
+      </nav>
+
+    </div>
   </main>
+
+  <!-- Sprite SVG (da completare con icone reali) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <!-- Segnaposto per icone mancanti -->
+    <symbol id="icon-email" viewBox="0 0 24 24">
+      <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
+      <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">EMAIL</text>
+    </symbol>
+    <!-- Altri segnaposto... -->
+  </svg>
 </body>
 </html>

@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
   <!-- SEGNAPOSTO: DA FORNIRE (Icone mancanti) -->
-  <symbol id="icon-email" viewBox="0 0 24 24">
+  <symbol id="/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/mail.svg" viewBox="0 0 24 24">
     <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
     <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">EMAIL</text>
   </symbol>
-  <symbol id="icon-location" viewBox="0 0 24 24">
+  <symbol id="/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/location.svg" viewBox="0 0 24 24">
     <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
     <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">LOC</text>
   </symbol>
-  <symbol id="icon-audio-on" viewBox="0 0 24 24">
+  <symbol id="/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/audio_on.svg" viewBox="0 0 24 24">
     <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
     <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">AUDIO ON</text>
   </symbol>
-  <symbol id="icon-audio-off" viewBox="0 0 24 24">
+  <symbol id="/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/audio_off.svg" viewBox="0 0 24 24">
     <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
     <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">AUDIO OFF</text>
   </symbol>
-  <symbol id="icon-ai" viewBox="0 0 24 24">
+  <symbol id="/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/illustrator.svg" viewBox="0 0 24 24">
     <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
     <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">Ai</text>
   </symbol>
-  <symbol id="icon-ps" viewBox="0 0 24 24">
+  <symbol id="/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/photoshop.svg" viewBox="0 0 24 24">
     <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
     <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">Ps</text>
   </symbol>
-  <symbol id="icon-id" viewBox="0 0 24 24">
+  <symbol id="/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/indesign.svg" viewBox="0 0 24 24">
     <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
     <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">Id</text>
   </symbol>

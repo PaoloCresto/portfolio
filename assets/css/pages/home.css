@@ -1,0 +1,214 @@
+/* Home Page */
+.home {
+  position: relative;
+  min-height: 100dvh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--u) * 40);
+}
+
+.home__container {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--u) * 1200);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Titolo */
+.home__title {
+  font-size: calc(var(--u) * 120);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  margin-bottom: calc(var(--u) * 20);
+  text-transform: uppercase;
+  letter-spacing: calc(var(--u) * 8);
+}
+
+.home__title-first {
+  display: block;
+  color: var(--c-white);
+}
+
+.home__title-last {
+  display: block;
+  background: linear-gradient(135deg, var(--c-crimson) 0%, var(--c-brown) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Tagline */
+.home__tagline {
+  font-size: calc(var(--u) * 24);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--c-white);
+  letter-spacing: calc(var(--u) * 4);
+  text-align: center;
+  margin-bottom: calc(var(--u) * 60);
+  text-transform: uppercase;
+}
+
+/* Linee decorative */
+.home__lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Navigazione */
+.home__nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 20);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Pillole */
+.pill {
+  background: var(--c-white);
+  color: var(--c-brown);
+  padding: calc(var(--u) * 15) calc(var(--u) * 30);
+  border-radius: calc(var(--u) * 30);
+  font-size: calc(var(--u) * 18);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-width: calc(var(--u) * 150);
+  text-align: center;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  transform: translateY(calc(var(--u) * -3));
+  box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 20) rgba(0, 0, 0, 0.2);
+}
+
+/* Triangolo ABOUT ME */
+.home__triangle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 180);
+  height: calc(var(--u) * 180);
+  color: var(--c-white);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.home__triangle-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.3s ease;
+}
+
+.home__triangle-text {
+  position: relative;
+  z-index: 2;
+  font-size: calc(var(--u) * 20);
+  font-weight: 700;
+  color: var(--c-orange);
+  text-transform: uppercase;
+  letter-spacing: calc(var(--u) * 2);
+  transition: opacity 0.3s ease;
+}
+
+.home__triangle-logo {
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: var(--c-orange);
+}
+
+/* Hover solo su dispositivi con hover */
+@media (hover: hover) and (pointer: fine) {
+  .home__triangle:hover .home__triangle-text,
+  .home__triangle:focus-visible .home__triangle-text {
+    opacity: 0;
+  }
+  
+  .home__triangle:hover .home__triangle-logo,
+  .home__triangle:focus-visible .home__triangle-logo {
+    opacity: 1;
+  }
+}
+
+/* Mobile */
+@media (orientation: portrait) {
+  .home__container {
+    aspect-ratio: 9 / 16;
+    max-width: calc(var(--u) * 700);
+  }
+
+  .home__title {
+    font-size: calc(var(--u) * 80);
+    letter-spacing: calc(var(--u) * 4);
+  }
+
+  .home__tagline {
+    font-size: calc(var(--u) * 18);
+    letter-spacing: calc(var(--u) * 2);
+  }
+
+  .home__nav {
+    flex-direction: column;
+    gap: calc(var(--u) * 15);
+  }
+
+  .pill {
+    font-size: calc(var(--u) * 16);
+    padding: calc(var(--u) * 12) calc(var(--u) * 25);
+    min-width: calc(var(--u) * 200);
+  }
+
+  .home__triangle {
+    width: calc(var(--u) * 150);
+    height: calc(var(--u) * 150);
+  }
+
+  .home__triangle-text {
+    font-size: calc(var(--u) * 16);
+  }
+
+  /* Mobile: solo testo, nessun hover */
+  .home__triangle-logo {
+    display: none;
+  }
+}
+
+/* Minimi di leggibilità */
+@media (max-width: 400px) {
+  .home__title {
+    font-size: max(40px, calc(var(--u) * 80));
+  }
+
+  .home__tagline {
+    font-size: max(14px, calc(var(--u) * 18));
+  }
+
+  .pill {
+    font-size: max(12px, calc(var(--u) * 16));
+  }
+
+  .home__triangle-text {
+    font-size: max(12px, calc(var(--u) * 16));
+  }
+}
