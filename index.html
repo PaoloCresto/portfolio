@@ -1,100 +1,219 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paolo Cresto — Brand & Digital Designer</title>
-  <meta name="description" content="Portfolio di Paolo Cresto, Brand & Digital Designer a Torino: brand design, graphic design e web design.">
-  
-  <!-- SEO e Open Graph -->
-  <link rel="canonical" href="https://paolocresto.github.io/portfolio/">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:title" content="Paolo Cresto — Brand & Digital Designer">
-  <meta property="og:description" content="Portfolio di Paolo Cresto, Brand & Digital Designer a Torino: brand design, graphic design e web design.">
-  <meta property="og:image" content="https://paolocresto.github.io/portfolio/assets/img/og/og-image.jpg">
-  <meta property="og:url" content="https://paolocresto.github.io/portfolio/">
-  <meta property="og:type" content="website">
-  
-  <!-- Hreflang -->
-  <link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/">
-  <link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/">
-  <link rel="alternate" hreflang="x-default" href="https://paolocresto.github.io/portfolio/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paolo Cresto — Brand & Digital Designer</title>
+    <style>
+        /* RESET E BASE */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-  <!-- Preload Font -->
-  <link rel="preload" href="assets/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Poppins-Black.woff2" as="font" type="font/woff2" crossorigin>
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #111; /* Fallback scuro se l'immagine non carica */
+            color: #fff;
+            overflow: hidden; /* Evita scrollbar se le pillole sbordano */
+        }
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/motion.css">
-  <link rel="stylesheet" href="assets/css/pages/home.css">
+        /* SFONDO */
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Sostituisci il percorso se necessario */
+            background-image: url('assets/img/bg/sfondo.webp'); 
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6; /* Scurisce leggermente l'immagine per leggere il testo */
+        }
+
+        /* CONTAINER PRINCIPALE CON MARGINI */
+        .home-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            padding: 60px; /* Margine globale su tutti i lati */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TITOLO E SOTTOTITOLO */
+        .header-content {
+            position: absolute;
+            top: 60px;
+            left: 60px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 5rem; /* Grandezza titolo */
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* LINEE DI COLLEGAMENTO (SVG) */
+        .lines-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Le linee non bloccano i click */
+            z-index: 1;
+        }
+
+        .conn-line {
+            stroke: #ffffff;
+            stroke-width: 1;
+            opacity: 0.5; /* Linee sottili e semi-trasparenti */
+        }
+
+        /* PULSANTE CENTRALE (TRIANGOLO PLAY) */
+        .center-btn-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .play-shape {
+            width: 140px;
+            height: 140px;
+            position: relative;
+            /* Filtro ombra per staccarlo dallo sfondo */
+            filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.5));
+            transition: transform 0.3s ease;
+        }
+
+        .center-btn-wrapper:hover .play-shape {
+            transform: scale(1.05);
+        }
+
+        .play-shape svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .play-text {
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* PILLOLE (BOTTONI) */
+        .pill {
+            position: absolute;
+            padding: 12px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.4); /* Sfondo semi-trasparente per leggibilità */
+            backdrop-filter: blur(4px);
+            z-index: 5;
+            transition: all 0.3s ease;
+            /* Centra il punto di ancoraggio della pillola per le linee */
+            transform: translate(-50%, -50%); 
+        }
+
+        .pill:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        /* Posizionamento specifico delle pillole (coordinate in %) */
+        /* Queste coordinate devono corrispondere alle coordinate x2, y2 nell'SVG delle linee */
+        .pill-skills { top: 25%; left: 20%; }
+        .pill-projects { top: 20%; left: 80%; }
+        .pill-experiences { top: 80%; left: 20%; }
+        .pill-collaborations { top: 80%; left: 80%; }
+        .pill-contacts { top: 50%; left: 15%; } /* Un po' più a sinistra per bilanciare */
+
+    </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Vai al contenuto</a>
 
-  <!-- Sfondo responsivo -->
-  <picture class="bg-responsive">
-    <source media="(orientation: portrait)" srcset="assets/img/bg/sfondo-mobile.webp">
-    <img src="assets/img/bg/sfondo.webp" alt="" fetchpriority="high" width="1376" height="768">
-  </picture>
+    <!-- Livello Sfondo -->
+    <div class="bg-image"></div>
 
-  <main id="main-content" class="home">
-    <!-- Contenitore principale con proporzione fissa -->
-    <div class="home__container">
-      
-      <!-- Titolo PAOLO CRESTO -->
-      <h1 class="home__title">
-        <span class="home__title-first">PAOLO</span>
-        <span class="home__title-last">CRESTO</span>
-      </h1>
-
-      <!-- Tagline -->
-      <p class="home__tagline">BRAND & DIGITAL DESIGNER</p>
-
-      <!-- Linee decorative SVG -->
-      <svg class="home__lines" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <!-- Linea orizzontale superiore -->
-        <line x1="100" y1="280" x2="1340" y2="280" stroke="#feffff" stroke-width="2"/>
-        <!-- Linea orizzontale inferiore -->
-        <line x1="100" y1="520" x2="1340" y2="520" stroke="#feffff" stroke-width="2"/>
-      </svg>
-
-      <!-- Pillole di navigazione -->
-      <nav class="home__nav" aria-label="Navigazione principale">
-        <a href="skills/" class="pill pill--skills">SKILLS</a>
-        <a href="projects/" class="pill pill--projects">PROJECTS</a>
-        <a href="experiences/" class="pill pill--experiences">EXPERIENCES</a>
-        <a href="collaborations/" class="pill pill--collaborations">COLLABORATIONS</a>
-        <a href="contacts/" class="pill pill--contacts">CONTACTS</a>
+    <main class="home-container">
         
-        <!-- Triangolo ABOUT ME (link alla pagina about-me) -->
-        <a href="about-me/" class="home__triangle" aria-label="About Me">
-          <svg class="home__triangle-svg" viewBox="0 0 200 200" aria-hidden="true">
-            <polygon points="100,20 180,180 20,180" fill="currentColor"/>
-          </svg>
-          <span class="home__triangle-text">ABOUT ME</span>
-          <span class="home__triangle-logo" aria-hidden="true">
-            <!-- Logo PC placeholder -->
-            <svg viewBox="0 0 100 100">
-              <text x="50" y="70" font-size="60" font-weight="900" text-anchor="middle" fill="currentColor">PC</text>
-            </svg>
-          </span>
+        <!-- Titolo in alto a sinistra -->
+        <header class="header-content">
+            <h1>Paolo Cresto</h1>
+            <p class="subtitle">Brand & Digital Designer</p>
+        </header>
+
+        <!-- Linee di collegamento (SVG) -->
+        <!-- Il centro è 50% 50%. Le coordinate x2/y2 puntano alle pillole -->
+        <svg class="lines-layer">
+            <!-- Linea verso Skills (20%, 25%) -->
+            <line x1="50%" y1="50%" x2="20%" y2="25%" class="conn-line" />
+            <!-- Linea verso Projects (80%, 20%) -->
+            <line x1="50%" y1="50%" x2="80%" y2="20%" class="conn-line" />
+            <!-- Linea verso Experiences (20%, 80%) -->
+            <line x1="50%" y1="50%" x2="20%" y2="80%" class="conn-line" />
+            <!-- Linea verso Collaborations (80%, 80%) -->
+            <line x1="50%" y1="50%" x2="80%" y2="80%" class="conn-line" />
+            <!-- Linea verso Contacts (15%, 50%) -->
+            <line x1="50%" y1="50%" x2="15%" y2="50%" class="conn-line" />
+        </svg>
+
+        <!-- Pulsante Centrale Triangolare -->
+        <a href="#about" class="center-btn-wrapper">
+            <div class="play-shape">
+                <!-- Triangolo con vertice a destra -->
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <polygon points="15,10 90,50 15,90" fill="#ff6600" />
+                </svg>
+            </div>
+            <span class="play-text">About Me</span>
         </a>
-      </nav>
 
-    </div>
-  </main>
+        <!-- Pillole sparse -->
+        <a href="#skills" class="pill pill-skills">Skills</a>
+        <a href="#projects" class="pill pill-projects">Projects</a>
+        <a href="#experiences" class="pill pill-experiences">Experiences</a>
+        <a href="#collaborations" class="pill pill-collaborations">Collaborations</a>
+        <a href="#contacts" class="pill pill-contacts">Contacts</a>
 
-  <!-- Sprite SVG (da completare con icone reali) -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-    <!-- Segnaposto per icone mancanti -->
-    <symbol id="icon-email" viewBox="0 0 24 24">
-      <rect width="24" height="24" fill="currentColor" opacity="0.2"/>
-      <text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor">EMAIL</text>
-    </symbol>
-    <!-- Altri segnaposto... -->
-  </svg>
+    </main>
+
 </body>
 </html>
