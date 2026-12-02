@@ -1,2 +1,4 @@
-   design/
-   .DS_Store
+design/
+.DS_Store
+assets/fonts/Poppins/*.ttf
+assets/img/png/
