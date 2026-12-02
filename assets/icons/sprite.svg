@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Icone Monocromatiche (currentColor) -->
+  <symbol id="icon-home" viewBox="0 0 1024 1024">/Users/paolocresto/Documents/GitHub/portfolio/assets/img/logo/logo_all_version_bianca.svg</symbol>
+  <symbol id="icon-about" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/AboutMe.svg</symbol>
+  <symbol id="icon-skills" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/Skills.svg</symbol>
+  <symbol id="icon-projects" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/Projects.svg</symbol>
+  <symbol id="icon-experiences" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/Experiences.svg</symbol>
+  <symbol id="icon-collaborations" viewBox="0 0 24 24" fill="currentColor">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/Collaborations.svg</symbol>
+  <symbol id="icon-contacts" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/Contacts.svg</symbol>
+  <symbol id="icon-coding" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/coding.svg</symbol>
+  <symbol id="icon-mail" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/mail.svg</symbol>
+  <symbol id="icon-location" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/location.svg</symbol>
+  <symbol id="icon-audio-on" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/audio_on.svg</symbol>
+  <symbol id="icon-audio-off" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/audio_off.svg</symbol>
+
+  <!-- Icone Software (Mantengono colori originali) -->
+  <symbol id="icon-illustrator" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/illustrator.svg</symbol>
+  <symbol id="icon-photoshop" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/photoshop.svg</symbol>
+  <symbol id="icon-indesign" viewBox="0 0 24 24">/Users/paolocresto/Documents/GitHub/portfolio/assets/icons/indesign.svg</symbol>
+
+  <!-- Simboli Geometrici Elementari -->
+  <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="icon-triangle-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></symbol>
+</svg>
