@@ -1,0 +1,204 @@
+/* assets/css/pages/contacts.css — coordinate reali dal layout v2 */
+
+.contacts-container {
+  position: relative;
+  width: calc(var(--u) * 1440);
+  min-height: calc(var(--u) * 810);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.bg-responsive--contacts img {
+  object-position: right top;
+  opacity: 0.6;
+}
+
+/* ===== Pannello cremisi sinistro ===== */
+.contact-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--u) * 950);   /* DA RIFINIRE in overlay: bordo destro del pannello dal layout */
+  height: 100%;
+  background-color: #bf004b;
+  z-index: 2;
+}
+
+/* Titolo: left 81u, baseline 137.7u */
+.contacts-header {
+  position: absolute;
+  left: calc(var(--u) * 81);
+  top: calc(var(--u) * 81);
+}
+
+.contacts-title {
+  margin: 0;
+  font-weight: 900;
+  font-size: calc(var(--u) * 80);
+  line-height: 1;
+  color: var(--c-white);
+  white-space: nowrap;
+}
+
+.contacts-title-accent {
+  color: var(--c-brown);
+}
+
+/* Linea sotto il titolo: da 81u a ~815u */
+.contacts-title-line {
+  width: calc(var(--u) * 690);
+  height: calc(var(--u) * 7);
+  background: var(--c-white);
+  margin-top: calc(var(--u) * 26);
+  border-radius: 999px;
+}
+
+/* ===== Righe contatti (dentro il pannello) ===== */
+.contacts-list {
+  position: relative;
+  left: 0;
+  top: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-row {
+  position: relative;
+  left: calc(var(--u) * 81);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 44);
+  font-size: 14px;
+}
+
+.contact-row--mail     { top: calc(var(--u) * 274); z-index: 999;}
+.contact-row--phone    { top: calc(var(--u) * 384); z-index: 999;}
+.contact-row--location { top: calc(var(--u) * 508); z-index: 999;}
+
+.contact-icon {
+  width: calc(var(--u) * 67);
+  height: calc(var(--u) * 47);
+  fill: var(--c-white);
+  flex: none;
+}
+
+.contact-row a,
+.contact-row span {
+  font-weight: 700;
+  font-size: max(12px, calc(var(--u) * 30));
+  color: var(--c-white);
+  text-decoration: none;
+  letter-spacing: calc(var(--u) * 1);
+}
+
+.contact-row a:hover,
+.contact-row a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ===== QR a destra: Instagram (1027.8, 81), LinkedIn (1027.8, 447.2), carte 287×282 r75 ===== */
+.qr-card {
+  position: absolute;
+  width: calc(var(--u) * 287);
+  height: calc(var(--u) * 282);
+  background: var(--c-white);
+  border-radius: calc(var(--u) * 75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-card--instagram { left: calc(var(--u) * 1027.8); top: calc(var(--u) * 81); }
+.qr-card--linkedin  { left: calc(var(--u) * 1027.8); top: calc(var(--u) * 447.2); }
+
+.qr-card__code {
+  width: calc(var(--u) * 238.5);
+  height: calc(var(--u) * 238.5);
+}
+
+/* ===== Nav-bar dentro il pannello: icone a y 657.8, h ~43u ===== */
+.contacts-nav-bar {
+  position: absolute;
+  left: calc(var(--u) * 81);
+  top: calc(var(--u) * 658);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 52);
+}
+
+.nav-icon {
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-icon__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* tutte bianche, come nel layout */
+}
+
+/* Linea bianca sotto le prime 6 icone: si interrompe prima dell'attiva */
+.nav-bar-line {
+  position: absolute;
+  top: calc(var(--u) * 60);
+  left: 0;
+  width: calc(var(--u) * 524);
+  height: calc(var(--u) * 7);
+  background: var(--c-white);
+  border-radius: 999px;
+}
+
+/* Puntino bianco sotto l'icona attiva (Contatti), centrato */
+.nav-bar-dot {
+  position: absolute;
+  top: calc(var(--u) * 58);
+  left: calc(var(--u) * 592);
+  width: calc(var(--u) * 13);
+  height: calc(var(--u) * 13);
+  background: var(--c-white);
+  border-radius: 50%;
+}
+
+/* ===== MOBILE (810×1440) — coordinate reali dal layout mobile ===== */
+@media (orientation: portrait), (max-width: 699px) {
+  .contacts-container {
+    width: calc(var(--u) * 810);
+    min-height: calc(var(--u) * 1440);
+  }
+
+  /* Su mobile il pannello cremisi non è presente nel layout: sfondo foto */
+  .contact-panel {
+    width: 100%;
+    background: transparent;
+  }
+
+  .contacts-header {
+    left: calc(var(--u) * 81);
+    top: calc(var(--u) * 51);
+  }
+
+  .contacts-title { font-size: calc(var(--u) * 56); }
+  .contacts-title-line { width: calc(var(--u) * 648); }
+
+  /* Righe: stesse X/Y del desktop (il layout mobile le mantiene) */
+  .contact-row--mail     { top: calc(var(--u) * 274); }
+  .contact-row--phone    { top: calc(var(--u) * 384); }
+  .contact-row--location { top: calc(var(--u) * 508); }
+
+  /* QR affiancati in basso: (83, 1077) e (442, 1077) */
+  .qr-card--instagram { left: calc(var(--u) * 83);  top: calc(var(--u) * 1077); }
+  .qr-card--linkedin  { left: calc(var(--u) * 442); top: calc(var(--u) * 1077); }
+
+  /* Barra intera di 7 icone (nessun MENU), y 808 */
+  .contacts-nav-bar {
+    left: calc(var(--u) * 81);
+    top: calc(var(--u) * 808);
+  }
+}

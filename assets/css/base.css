@@ -1,116 +1,33 @@
-/* Font Poppins (self-hosted) */
-@font-face {
-  font-family: 'Poppins';
-  src: url('../fonts/Poppins-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Poppins';
-  src: url('../fonts/Poppins-Italic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Poppins';
-  src: url('../fonts/Poppins-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Poppins';
-  src: url('../fonts/Poppins-BoldItalic.woff2') format('woff2');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Poppins';
-  src: url('../fonts/Poppins-Black.woff2') format('woff2');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* Font Face */
+@font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
 
-/* Reset */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 400;
-  color: var(--c-brown);
-  background-color: var(--c-brown);
-  min-height: 100dvh;
-  min-height: 100vh; /* Fallback */
-  overflow-x: hidden;
-  /* La crescita verticale è consentita dove i testi lo richiedono (min-height sui contenitori) */
-}
-
-/* Tipografia */
-h1, h2, h3, h4, h5, h6 {
-  text-wrap: balance;
-  font-weight: 900;
-}
-
-p {
-  text-wrap: pretty;
-  line-height: 1.5; /* Interlinea 1.4-1.6 */
-}
-
-.text-justify {
-  hyphens: auto;
-  text-align: justify;
-}
-
-/* Minimi di leggibilità vincolanti */
-p, .text-body {
-  font-size: max(14px, calc(var(--u) * 1)); /* Il moltiplicatore N sarà definito nel CSS di pagina */
-}
-
-.label, .pill, .button {
-  font-size: max(12px, calc(var(--u) * 1)); /* Il moltiplicatore N sarà definito nel CSS di pagina */
-  font-weight: 700;
-}
-
-/* Accessibilità */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
+/* Skip Link */
 .skip-link {
   position: absolute;
   top: -100px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
   background: var(--c-orange);
   color: var(--c-white);
-  padding: 0.5rem 1rem;
-  z-index: 10000;
-  text-decoration: none;
-  font-weight: 700;
-  transition: top 0.2s;
+  padding: 8px 16px;
+  z-index: 1000;
+  font-weight: bold;
 }
+.skip-link:focus { top: 0; }
 
-.skip-link:focus {
-  top: 0;
+/* Background Picture Fix */
+.bg-responsive {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.bg-responsive img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }

@@ -1,214 +1,296 @@
-/* Home Page */
-.home {
+/* assets/css/pages/home.css */
+
+.home-container {
   position: relative;
-  min-height: 100dvh;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: calc(var(--u) * 40);
+  width: calc(var(--u) * 1440);
+  min-height: calc(var(--u) * 810);
+  margin-inline: auto;
+  overflow: hidden;
 }
 
-.home__container {
-  position: relative;
+/* Gradiente radiale del layout: center(720,405) r=826.09 */
+.home-bg-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    circle calc(var(--u) * 826.09) at 50% 50%,
+    #ffece1 0%,
+    var(--c-orange) 50%,
+    #070200 100%
+  );
+}
+
+/* La foto del laptop va SOPRA il gradiente al 60% (dal layout) */
+.home-container .bg-responsive img {
+  opacity: 50%;
+}
+
+/* SVG per le linee dinamiche */
+.home-lines-dynamic {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: calc(var(--u) * 1200);
-  aspect-ratio: 16 / 9;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
 }
 
-/* Titolo */
-.home__title {
-  font-size: calc(var(--u) * 120);
+.line-path {
+  opacity: 0;
+  animation: fadeInLine 0.6s ease-out forwards;
+}
+
+@keyframes fadeInLine {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1000;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Header e Titoli */
+.home-header {
+  position: absolute;
+  left: calc(var(--u) * 80);
+  top: calc(var(--u) * 90);
+  z-index: 2;
+}
+
+.home-title {
+  margin: 0;
   font-weight: 900;
+  font-size: calc(var(--u) * 93);
   line-height: 1;
-  text-align: center;
-  margin-bottom: calc(var(--u) * 20);
-  text-transform: uppercase;
-  letter-spacing: calc(var(--u) * 8);
-}
-
-.home__title-first {
-  display: block;
   color: var(--c-white);
+  white-space: nowrap;
 }
 
-.home__title-last {
-  display: block;
-  background: linear-gradient(135deg, var(--c-crimson) 0%, var(--c-brown) 100%);
+.home-title-crest {
+  background: linear-gradient(90deg, var(--c-crimson) 0%, var(--c-brown) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: transparent;
 }
 
-/* Tagline */
-.home__tagline {
-  font-size: calc(var(--u) * 24);
+.home-tagline {
+  margin: calc(var(--u) * 10) 0 0 0;
   font-weight: 400;
   font-style: italic;
+  font-size: max(14px, calc(var(--u) * 28));
+  letter-spacing: calc(var(--u) * 2.85);
+  line-height: 1;
   color: var(--c-white);
-  letter-spacing: calc(var(--u) * 4);
-  text-align: center;
-  margin-bottom: calc(var(--u) * 60);
-  text-transform: uppercase;
-}
-
-/* Linee decorative */
-.home__lines {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Navigazione */
-.home__nav {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--u) * 20);
-  justify-content: center;
-  align-items: center;
+  white-space: nowrap;
 }
 
 /* Pillole */
+.home-pills {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
 .pill {
+  position: absolute;
+  width: calc(var(--u) * 289);
+  height: calc(var(--u) * 76);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--c-white);
-  color: var(--c-brown);
-  padding: calc(var(--u) * 15) calc(var(--u) * 30);
-  border-radius: calc(var(--u) * 30);
-  font-size: calc(var(--u) * 18);
+  color: var(--c-orange);
   font-weight: 700;
+  font-size: max(14px, calc(var(--u) * 24));
+  letter-spacing: calc(var(--u) * 1);
+  border-radius: calc(var(--u) * 58);
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  min-width: calc(var(--u) * 150);
-  text-align: center;
+  transition: transform 0.2s;
+  z-index: 3;
 }
 
 .pill:hover,
 .pill:focus-visible {
-  transform: translateY(calc(var(--u) * -3));
-  box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 20) rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
 }
 
-/* Triangolo ABOUT ME */
-.home__triangle {
-  position: relative;
-  display: inline-flex;
+/* Posizioni pillole con coordinate esatte */
+.pill--skills {
+  left: calc(var(--u) * 1050);
+  top: calc(var(--u) * 137.5);
+}
+
+.pill--collaborations {
+  left: calc(var(--u) * 970);
+  top: calc(var(--u) * 450);
+}
+
+.pill--projects {
+  left: calc(var(--u) * 680);
+  top: calc(var(--u) * 640);
+}
+
+.pill--contacts {
+  left: calc(var(--u) * 75.8);
+  top: calc(var(--u) * 260.7);
+}
+
+.pill--experiences {
+  left: calc(var(--u) * 140);
+  top: calc(var(--u) * 550);
+}
+
+/* Triangolo centrale (mantenuto così com'è) */
+.home-triangle {
+  position: absolute;
+  left: calc(var(--u) * 691);
+  top: calc(var(--u) * 405);
+  transform: translate(-50%, -50%);
+  width: calc(var(--u) * 155);
+  height: calc(var(--u) * 155);
+  z-index: 10;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--u) * 180);
-  height: calc(var(--u) * 180);
-  color: var(--c-white);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
-.home__triangle-svg {
+.home-triangle:hover,
+.home-triangle:focus-visible {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.triangle-bg {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  transition: opacity 0.3s ease;
+  z-index: 1;
 }
 
-.home__triangle-text {
+.triangle-text {
   position: relative;
   z-index: 2;
-  font-size: calc(var(--u) * 20);
+  font-family: 'Poppins', sans-serif;
   font-weight: 700;
+  font-size: max(20px, calc(var(--u) * 14));
   color: var(--c-orange);
-  text-transform: uppercase;
-  letter-spacing: calc(var(--u) * 2);
   transition: opacity 0.3s ease;
+  text-align: center;
+  line-height: 1;
+  padding-right: 15px;
 }
 
-.home__triangle-logo {
+.triangle-logo {
   position: absolute;
-  width: 60%;
-  height: 60%;
+  width: 50%;
+  height: 50%;
+  z-index: 3;
   opacity: 0;
   transition: opacity 0.3s ease;
-  color: var(--c-orange);
+  pointer-events: none;
+  padding-right: 30px;
 }
 
-/* Hover solo su dispositivi con hover */
+/* Hover: nascondi il testo, mostra il logo */
 @media (hover: hover) and (pointer: fine) {
-  .home__triangle:hover .home__triangle-text,
-  .home__triangle:focus-visible .home__triangle-text {
+  .home-triangle:hover .triangle-text,
+  .home-triangle:focus-visible .triangle-text {
     opacity: 0;
   }
-  
-  .home__triangle:hover .home__triangle-logo,
-  .home__triangle:focus-visible .home__triangle-logo {
+
+  .home-triangle:hover .triangle-logo,
+  .home-triangle:focus-visible .triangle-logo {
     opacity: 1;
   }
 }
 
-/* Mobile */
-@media (orientation: portrait) {
-  .home__container {
-    aspect-ratio: 9 / 16;
-    max-width: calc(var(--u) * 700);
+/* ===== MOBILE ===== */
+@media (orientation: portrait), (max-width: 699px) {
+  .home-container {
+    width: 100vw;
+    min-height: 100vh;
   }
 
-  .home__title {
-    font-size: calc(var(--u) * 80);
-    letter-spacing: calc(var(--u) * 4);
+  /* MOSTRA le linee anche su mobile (rimuovi display: none) */
+  .home-lines-dynamic {
+    display: block;
   }
 
-  .home__tagline {
-    font-size: calc(var(--u) * 18);
-    letter-spacing: calc(var(--u) * 2);
+  /* Titolo responsive */
+  .home-header {
+    left: 5%;
+    top: 8%;
   }
 
-  .home__nav {
-    flex-direction: column;
-    gap: calc(var(--u) * 15);
+  .home-title {
+    font-size: clamp(32px, 9vw, 48px);
+    white-space: normal;
+    line-height: 1.1;
   }
 
+  .home-tagline {
+    font-size: clamp(12px, 3.5vw, 18px);
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+  }
+
+  /* Triangolo al centro dello schermo mobile */
+  .home-triangle {
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+  }
+
+  .triangle-text {
+    font-size: clamp(10px, 2.5vw, 14px);
+  }
+
+  /* Pillole: dimensioni flessibili */
   .pill {
-    font-size: calc(var(--u) * 16);
-    padding: calc(var(--u) * 12) calc(var(--u) * 25);
-    min-width: calc(var(--u) * 200);
+    width: auto;
+    height: auto;
+    padding: clamp(8px, 2vw, 14px) clamp(14px, 4vw, 24px);
+    font-size: clamp(11px, 3vw, 16px);
+    border-radius: 30px;
+    white-space: nowrap;
   }
 
-  .home__triangle {
-    width: calc(var(--u) * 150);
-    height: calc(var(--u) * 150);
+  /* Posizioni pillole distribuite attorno al centro */
+  .pill--skills {
+    left: 52%;
+    top: 22%;
   }
 
-  .home__triangle-text {
-    font-size: calc(var(--u) * 16);
+  .pill--collaborations {
+    left: 42%;
+    top: 80%;
   }
 
-  /* Mobile: solo testo, nessun hover */
-  .home__triangle-logo {
-    display: none;
-  }
-}
-
-/* Minimi di leggibilità */
-@media (max-width: 400px) {
-  .home__title {
-    font-size: max(40px, calc(var(--u) * 80));
+  .pill--projects {
+    left: 65%;
+    top: 52%;
   }
 
-  .home__tagline {
-    font-size: max(14px, calc(var(--u) * 18));
+  .pill--contacts {
+    left: 8%;
+    top: 30%;
   }
 
-  .pill {
-    font-size: max(12px, calc(var(--u) * 16));
+  .pill--experiences {
+    left: 8%;
+    top: 62%;
   }
 
-  .home__triangle-text {
-    font-size: max(12px, calc(var(--u) * 16));
+  /* Logo hover visibile anche su touch (opzionale) */
+  .triangle-logo {
+    display: block;
   }
 }

@@ -1,219 +1,150 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paolo Cresto — Brand & Digital Designer</title>
-    <style>
-        /* RESET E BASE */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paolo Cresto — Brand & Digital Designer</title>
+  <meta name="description" content="Portfolio di Paolo Cresto, Brand & Digital Designer a Torino: brand design, graphic design e web design.">
+  <link rel="canonical" href="https://paolocresto.github.io/portfolio/">
+  <link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/">
+  <link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/">
+  <link rel="alternate" hreflang="x-default" href="https://paolocresto.github.io/portfolio/">
+  
+  <link rel="preload" as="image" href="assets/img/bg/sfondo.webp">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
 
-        body, html {
-            width: 100%;
-            height: 100%;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            background-color: #111; /* Fallback scuro se l'immagine non carica */
-            color: #fff;
-            overflow: hidden; /* Evita scrollbar se le pillole sbordano */
-        }
+  <meta property="og:title" content="Paolo Cresto — Brand & Digital Designer">
+  <meta property="og:description" content="Portfolio di Paolo Cresto, Brand & Digital Designer a Torino: brand design, graphic design e web design.">
+  <meta property="og:image" content="https://paolocresto.github.io/portfolio/assets/img/og/og-image.jpg">
+  <meta property="og:url" content="https://paolocresto.github.io/portfolio/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:type" content="website">
 
-        /* SFONDO */
-        .bg-image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            /* Sostituisci il percorso se necessario */
-            background-image: url('assets/img/bg/sfondo.webp'); 
-            background-size: cover;
-            background-position: center;
-            opacity: 0.6; /* Scurisce leggermente l'immagine per leggere il testo */
-        }
-
-        /* CONTAINER PRINCIPALE CON MARGINI */
-        .home-container {
-            position: relative;
-            width: 100%;
-            height: 100vh;
-            padding: 60px; /* Margine globale su tutti i lati */
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* TITOLO E SOTTOTITOLO */
-        .header-content {
-            position: absolute;
-            top: 60px;
-            left: 60px;
-            z-index: 10;
-        }
-
-        h1 {
-            font-size: 5rem; /* Grandezza titolo */
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            line-height: 1;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            font-weight: 300;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        /* LINEE DI COLLEGAMENTO (SVG) */
-        .lines-layer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none; /* Le linee non bloccano i click */
-            z-index: 1;
-        }
-
-        .conn-line {
-            stroke: #ffffff;
-            stroke-width: 1;
-            opacity: 0.5; /* Linee sottili e semi-trasparenti */
-        }
-
-        /* PULSANTE CENTRALE (TRIANGOLO PLAY) */
-        .center-btn-wrapper {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .play-shape {
-            width: 140px;
-            height: 140px;
-            position: relative;
-            /* Filtro ombra per staccarlo dallo sfondo */
-            filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.5));
-            transition: transform 0.3s ease;
-        }
-
-        .center-btn-wrapper:hover .play-shape {
-            transform: scale(1.05);
-        }
-
-        .play-shape svg {
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-        }
-
-        .play-text {
-            margin-top: 15px;
-            font-size: 1rem;
-            font-weight: bold;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #fff;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-        }
-
-        /* PILLOLE (BOTTONI) */
-        .pill {
-            position: absolute;
-            padding: 12px 24px;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 30px;
-            color: #fff;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            background: rgba(0, 0, 0, 0.4); /* Sfondo semi-trasparente per leggibilità */
-            backdrop-filter: blur(4px);
-            z-index: 5;
-            transition: all 0.3s ease;
-            /* Centra il punto di ancoraggio della pillola per le linee */
-            transform: translate(-50%, -50%); 
-        }
-
-        .pill:hover {
-            background: #fff;
-            color: #000;
-            border-color: #fff;
-        }
-
-        /* Posizionamento specifico delle pillole (coordinate in %) */
-        /* Queste coordinate devono corrispondere alle coordinate x2, y2 nell'SVG delle linee */
-        .pill-skills { top: 25%; left: 20%; }
-        .pill-projects { top: 20%; left: 80%; }
-        .pill-experiences { top: 80%; left: 20%; }
-        .pill-collaborations { top: 80%; left: 80%; }
-        .pill-contacts { top: 50%; left: 15%; } /* Un po' più a sinistra per bilanciare */
-
-    </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Paolo Cresto",
+    "jobTitle": "Brand & Digital Designer",
+    "url": "https://paolocresto.github.io/portfolio/",
+    "sameAs": [
+      "https://www.instagram.com/paolocresto_/",
+      "https://www.linkedin.com/in/paolo-cresto-b25043379/"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Vai al contenuto</a>
+  
+  <div class="bg-responsive">
+    <picture>
+      <source media="(orientation: portrait), (max-width: 699px)" srcset="assets/img/bg/sfondo-mobile.webp" type="image/webp">
+      <img src="assets/img/bg/sfondo.webp" alt="" fetchpriority="high" width="1376" height="768">
+    </picture>
+  </div>
 
-    <!-- Livello Sfondo -->
-    <div class="bg-image"></div>
+  <main id="main-content" class="home-container">
+    <!-- Gradiente radiale di sfondo -->
+    <div class="home-bg-gradient" aria-hidden="true"></div>
 
-    <main class="home-container">
+    <!-- SVG per le linee dinamiche -->
+    <svg class="home-lines-dynamic" viewBox="0 0 1440 810" preserveAspectRatio="none" aria-hidden="true">
+      <!-- I path verranno generati dinamicamente via JavaScript -->
+    </svg>
+
+    <header class="home-header">
+      <h1 class="home-title">
+        PAOLO <span class="home-title-crest">CRESTO</span>
+      </h1>
+      <p class="home-tagline">BRAND &amp; DIGITAL DESIGNER</p>
+    </header>
+
+    <!-- Pillole con data-attribute per le linee dinamiche -->
+    <nav class="home-pills" aria-label="Navigazione principale">
+      <a href="skills/" class="pill pill--skills" data-pill="skills">COMPETENZE</a>
+      <a href="projects/" class="pill pill--projects" data-pill="projects">PROGETTI</a>
+      <a href="experiences/" class="pill pill--experiences" data-pill="experiences">ESPERIENZE</a>
+      <a href="collaborations/" class="pill pill--collaborations" data-pill="collaborations">COLLABORAZIONI</a>
+      <a href="contacts/" class="pill pill--contacts" data-pill="contacts">CONTATTI</a>
+    </nav>
+
+    <!-- Triangolo centrale (mantenuto così com'è) -->
+    <a href="about-me/" class="home-triangle" aria-label="Chi sono" data-center="true">
+      <img src="assets/img/logo/triangle.svg" alt="" class="triangle-bg" />
+      <span class="triangle-text">CHI SONO</span>
+      <img src="assets/img/logo/logo_all_version_arancione.svg" alt="" class="triangle-logo" />
+    </a>
+  </main>
+
+  <script>
+    // Script per generare le linee dinamiche
+    (function() {
+      const svg = document.querySelector('.home-lines-dynamic');
+      const pills = document.querySelectorAll('.pill');
+      const center = document.querySelector('[data-center="true"]');
+      
+      if (!svg || !center || pills.length === 0) return;
+
+      function updateLines() {
+        // Rimuovi i path esistenti
+        const existingPaths = svg.querySelectorAll('path.line-path');
+        existingPaths.forEach(p => p.remove());
+
+        // Ottieni le coordinate del centro del triangolo
+        const centerRect = center.getBoundingClientRect();
+        const containerRect = svg.getBoundingClientRect();
         
-        <!-- Titolo in alto a sinistra -->
-        <header class="header-content">
-            <h1>Paolo Cresto</h1>
-            <p class="subtitle">Brand & Digital Designer</p>
-        </header>
+        const centerX = centerRect.left + centerRect.width / 2 - containerRect.left;
+        const centerY = centerRect.top + centerRect.height / 2 - containerRect.top;
 
-        <!-- Linee di collegamento (SVG) -->
-        <!-- Il centro è 50% 50%. Le coordinate x2/y2 puntano alle pillole -->
-        <svg class="lines-layer">
-            <!-- Linea verso Skills (20%, 25%) -->
-            <line x1="50%" y1="50%" x2="20%" y2="25%" class="conn-line" />
-            <!-- Linea verso Projects (80%, 20%) -->
-            <line x1="50%" y1="50%" x2="80%" y2="20%" class="conn-line" />
-            <!-- Linea verso Experiences (20%, 80%) -->
-            <line x1="50%" y1="50%" x2="20%" y2="80%" class="conn-line" />
-            <!-- Linea verso Collaborations (80%, 80%) -->
-            <line x1="50%" y1="50%" x2="80%" y2="80%" class="conn-line" />
-            <!-- Linea verso Contacts (15%, 50%) -->
-            <line x1="50%" y1="50%" x2="15%" y2="50%" class="conn-line" />
-        </svg>
+        // Converti in coordinate SVG (viewBox 1440x810)
+        const scaleX = 1440 / containerRect.width;
+        const scaleY = 810 / containerRect.height;
+        
+        const svgCenterX = centerX * scaleX;
+        const svgCenterY = centerY * scaleY;
 
-        <!-- Pulsante Centrale Triangolare -->
-        <a href="#about" class="center-btn-wrapper">
-            <div class="play-shape">
-                <!-- Triangolo con vertice a destra -->
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <polygon points="15,10 90,50 15,90" fill="#ff6600" />
-                </svg>
-            </div>
-            <span class="play-text">About Me</span>
-        </a>
+        // Per ogni pillola, crea una curva bezier
+        pills.forEach((pill) => {
+          const pillRect = pill.getBoundingClientRect();
+          const pillCenterX = pillRect.left + pillRect.width / 2 - containerRect.left;
+          const pillCenterY = pillRect.top + pillRect.height / 2 - containerRect.top;
+          
+          const svgPillX = pillCenterX * scaleX;
+          const svgPillY = pillCenterY * scaleY;
 
-        <!-- Pillole sparse -->
-        <a href="#skills" class="pill pill-skills">Skills</a>
-        <a href="#projects" class="pill pill-projects">Projects</a>
-        <a href="#experiences" class="pill pill-experiences">Experiences</a>
-        <a href="#collaborations" class="pill pill-collaborations">Collaborations</a>
-        <a href="#contacts" class="pill pill-contacts">Contacts</a>
+          // Calcola i punti di controllo per la curva bezier
+          // Punto di controllo 1: vicino al centro, leggermente spostato
+          const cp1X = svgCenterX + (svgPillX - svgCenterX) * 0.3;
+          const cp1Y = svgCenterY + (svgPillY - svgCenterY) * 0.1;
+          
+          // Punto di controllo 2: vicino alla pillola, leggermente spostato
+          const cp2X = svgCenterX + (svgPillX - svgCenterX) * 0.7;
+          const cp2Y = svgPillY + (svgCenterY - svgPillY) * 0.1;
 
-    </main>
+          // Crea il path
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${svgCenterX} ${svgCenterY} C ${cp1X} ${cp1Y}, ${cp2X} ${cp2Y}, ${svgPillX} ${svgPillY}`);
+          path.setAttribute('class', 'line-path');
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', 'var(--c-white)');
+          path.setAttribute('stroke-width', '3');
+          path.setAttribute('stroke-linecap', 'round');
+          
+          svg.appendChild(path);
+        });
+      }
 
+      // Aggiorna al caricamento e al resize
+      updateLines();
+      window.addEventListener('resize', updateLines);
+      window.addEventListener('load', updateLines);
+    })();
+  </script>
 </body>
 </html>

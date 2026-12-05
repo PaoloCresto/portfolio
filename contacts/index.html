@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contatti — Paolo Cresto</title>
+  <meta name="description" content="Email, telefono e profili social di Paolo Cresto.">
+  <link rel="canonical" href="https://paolocresto.github.io/portfolio/contacts/">
+  <link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/contacts/">
+  <link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/contacts/">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/motion.css">
+  <link rel="stylesheet" href="../assets/css/pages/contacts.css">
+  <meta property="og:title" content="Contatti — Paolo Cresto">
+  <meta property="og:description" content="Email, telefono e profili social di Paolo Cresto.">
+  <meta property="og:image" content="https://paolocresto.github.io/portfolio/assets/img/og/og-image.jpg">
+  <meta property="og:url" content="https://paolocresto.github.io/portfolio/contacts/">
+  <meta property="og:locale" content="it_IT">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Vai al contenuto</a>
+
+  <div class="bg-responsive bg-responsive--contacts">
+    <picture>
+      <source media="(orientation: portrait), (max-width: 699px)" srcset="../assets/img/bg/sfondo-mobile.webp" type="image/webp">
+      <img src="../assets/img/bg/sfondo.webp" alt="" width="1376" height="768">
+    </picture>
+  </div>
+
+  <main id="main-content" class="contacts-container">
+
+  <!-- Pannello cremisi sinistro (dal layout: da x=0 a ~905u, tutta l'altezza) -->
+  <div class="contact-panel" aria-hidden="false">
+    <header class="contacts-header">
+      <h1 class="contacts-title">I MIEI <span class="contacts-title-accent">CONTATTI</span></h1>
+      <div class="contacts-title-line" aria-hidden="true"></div>
+    </header>
+
+    <ul class="contacts-list">
+      <li class="contact-row contact-row--mail">
+        <svg class="contact-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#icon-mail"></use></svg>
+        <a href="mailto:paolo.cresto1045@gmail.com">paolo.cresto1045@gmail.com</a>
+      </li>
+      <li class="contact-row contact-row--phone">
+        <svg class="contact-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#icon-contacts"></use></svg>
+        <a href="tel:+393473140794">+39 347 314 0794</a>
+      </li>
+      <li class="contact-row contact-row--location">
+        <svg class="contact-icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#icon-location"></use></svg>
+        <span>TORINO / ROBASSOMERO (ITALY)</span>
+      </li>
+    </ul>
+
+    <nav class="contacts-nav-bar" aria-label="Navigazione">
+      <a href="../" class="nav-icon" aria-label="Home"><img src="../assets/icons/home.svg" alt="" class="nav-icon__img"></a>
+      <a href="../about-me/" class="nav-icon" aria-label="Chi sono"><img src="../assets/icons/about.svg" alt="" class="nav-icon__img"></a>
+      <a href="../skills/" class="nav-icon" aria-label="Competenze"><img src="../assets/icons/skills.svg" alt="" class="nav-icon__img"></a>
+      <a href="../projects/" class="nav-icon" aria-label="Progetti"><img src="../assets/icons/projects.svg" alt="" class="nav-icon__img"></a>
+      <a href="../experiences/" class="nav-icon" aria-label="Esperienze"><img src="../assets/icons/experiences.svg" alt="" class="nav-icon__img"></a>
+      <a href="../collaborations/" class="nav-icon" aria-label="Collaborazioni"><img src="../assets/icons/collaborations.svg" alt="" class="nav-icon__img"></a>
+      <a href="../contacts/" class="nav-icon nav-icon--active" aria-label="Contatti" aria-current="page"><img src="../assets/icons/contacts.svg" alt="" class="nav-icon__img"></a>
+      <div class="nav-bar-line" aria-hidden="true"></div>
+      <div class="nav-bar-dot" aria-hidden="true"></div>
+    </nav>
+  </div>
+
+  <!-- Sezione destra: i due QR, uno sopra l'altro (coordinate reali dal layout) -->
+  <section class="contacts-qr" aria-label="Profili social">
+    <div class="qr-card qr-card--instagram">
+      <img class="qr-card__code" src="../assets/img/qr/instagram_QR.png" alt="Codice QR del profilo Instagram di Paolo Cresto" width="239" height="239">
+    </div>
+    <div class="qr-card qr-card--linkedin">
+      <img class="qr-card__code" src="../assets/img/qr/LinkedIn_QR.png" alt="Codice QR del profilo LinkedIn di Paolo Cresto" width="239" height="239">
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
