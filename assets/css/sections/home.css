@@ -1,296 +1,110 @@
-/* assets/css/pages/home.css */
-
-.home-container {
+#home {
   position: relative;
-  width: calc(var(--u) * 1440);
-  min-height: calc(var(--u) * 810);
-  margin-inline: auto;
-  overflow: hidden;
-}
-
-/* Gradiente radiale del layout: center(720,405) r=826.09 */
-.home-bg-gradient {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: radial-gradient(
-    circle calc(var(--u) * 826.09) at 50% 50%,
-    #ffece1 0%,
-    var(--c-orange) 50%,
-    #070200 100%
-  );
-}
-
-/* La foto del laptop va SOPRA il gradiente al 60% (dal layout) */
-.home-container .bg-responsive img {
-  opacity: 50%;
-}
-
-/* SVG per le linee dinamiche */
-.home-lines-dynamic {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.line-path {
-  opacity: 0;
-  animation: fadeInLine 0.6s ease-out forwards;
-}
-
-@keyframes fadeInLine {
-  from {
-    opacity: 0;
-    stroke-dashoffset: 1000;
-  }
-  to {
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Header e Titoli */
-.home-header {
-  position: absolute;
-  left: calc(var(--u) * 80);
-  top: calc(var(--u) * 90);
-  z-index: 2;
-}
-
-.home-title {
-  margin: 0;
-  font-weight: 900;
-  font-size: calc(var(--u) * 93);
-  line-height: 1;
-  color: var(--c-white);
-  white-space: nowrap;
-}
-
-.home-title-crest {
-  background: linear-gradient(90deg, var(--c-crimson) 0%, var(--c-brown) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-}
-
-.home-tagline {
-  margin: calc(var(--u) * 10) 0 0 0;
-  font-weight: 400;
-  font-style: italic;
-  font-size: max(14px, calc(var(--u) * 28));
-  letter-spacing: calc(var(--u) * 2.85);
-  line-height: 1;
-  color: var(--c-white);
-  white-space: nowrap;
-}
-
-/* Pillole */
-.home-pills {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-}
-
-.pill {
-  position: absolute;
-  width: calc(var(--u) * 289);
-  height: calc(var(--u) * 76);
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--c-white);
-  color: var(--c-orange);
-  font-weight: 700;
-  font-size: max(14px, calc(var(--u) * 24));
-  letter-spacing: calc(var(--u) * 1);
-  border-radius: calc(var(--u) * 58);
-  text-decoration: none;
-  transition: transform 0.2s;
-  z-index: 3;
+  overflow: hidden; /* Contiene gli elementi assoluti senza influenzare lo scroll del documento */
 }
 
-.pill:hover,
-.pill:focus-visible {
+.home-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.home-stage {
+  position: relative;
+  width: calc(var(--u) * 1440);
+  height: calc(var(--u) * 810);
+}
+
+@media (orientation: portrait), (max-width: 699px) {
+  .home-stage {
+    width: calc(var(--u) * 810);
+    height: calc(var(--u) * 1440);
+  }
+}
+
+.home-pill,
+.home-triangle {
+  position: absolute;
+  z-index: 2;
+}
+
+.home-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.home-pill-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s var(--ease-standard);
+}
+
+.home-pill:hover .home-pill-inner,
+.home-pill:focus-visible .home-pill-inner {
   transform: translateY(-2px);
 }
 
-/* Posizioni pillole con coordinate esatte */
-.pill--skills {
-  left: calc(var(--u) * 1050);
-  top: calc(var(--u) * 137.5);
-}
-
-.pill--collaborations {
-  left: calc(var(--u) * 970);
-  top: calc(var(--u) * 450);
-}
-
-.pill--projects {
-  left: calc(var(--u) * 680);
-  top: calc(var(--u) * 640);
-}
-
-.pill--contacts {
-  left: calc(var(--u) * 75.8);
-  top: calc(var(--u) * 260.7);
-}
-
-.pill--experiences {
-  left: calc(var(--u) * 140);
-  top: calc(var(--u) * 550);
-}
-
-/* Triangolo centrale (mantenuto così com'è) */
 .home-triangle {
-  position: absolute;
-  left: calc(var(--u) * 691);
-  top: calc(var(--u) * 405);
-  transform: translate(-50%, -50%);
-  width: calc(var(--u) * 155);
-  height: calc(var(--u) * 155);
-  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: transform 0.3s ease;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-standard);
 }
 
 .home-triangle:hover,
 .home-triangle:focus-visible {
-  transform: translate(-50%, -50%) scale(1.08);
+  transform: scale(1.03);
 }
 
-.triangle-bg {
+.triangle-text,
+.triangle-logo {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-
-.triangle-text {
-  position: relative;
-  z-index: 2;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
-  font-size: max(20px, calc(var(--u) * 14));
-  color: var(--c-orange);
-  transition: opacity 0.3s ease;
-  text-align: center;
-  line-height: 1;
-  padding-right: 15px;
+  transition: opacity 0.3s var(--ease-standard);
 }
 
 .triangle-logo {
-  position: absolute;
-  width: 50%;
-  height: 50%;
-  z-index: 3;
   opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  padding-right: 30px;
+  width: 60%;
+  height: 60%;
 }
 
-/* Hover: nascondi il testo, mostra il logo */
-@media (hover: hover) and (pointer: fine) {
-  .home-triangle:hover .triangle-text,
-  .home-triangle:focus-visible .triangle-text {
-    opacity: 0;
-  }
-
-  .home-triangle:hover .triangle-logo,
-  .home-triangle:focus-visible .triangle-logo {
-    opacity: 1;
-  }
+.home-triangle:hover .triangle-logo,
+.home-triangle:focus-visible .triangle-logo {
+  opacity: 1;
 }
 
-/* ===== MOBILE ===== */
-@media (orientation: portrait), (max-width: 699px) {
-  .home-container {
-    width: 100vw;
-    min-height: 100vh;
-  }
+.home-triangle:hover .triangle-text,
+.home-triangle:focus-visible .triangle-text {
+  opacity: 0;
+}
 
-  /* MOSTRA le linee anche su mobile (rimuovi display: none) */
-  .home-lines-dynamic {
-    display: block;
-  }
+/* Animazione linee */
+.home-lines path {
+  transition: stroke-dashoffset 900ms ease-out;
+}
 
-  /* Titolo responsive */
-  .home-header {
-    left: 5%;
-    top: 8%;
-  }
+.home-lines path.is-drawn {
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+  transition: none !important;
+}
 
-  .home-title {
-    font-size: clamp(32px, 9vw, 48px);
-    white-space: normal;
-    line-height: 1.1;
-  }
-
-  .home-tagline {
-    font-size: clamp(12px, 3.5vw, 18px);
-    letter-spacing: 0.5px;
-    margin-top: 8px;
-  }
-
-  /* Triangolo al centro dello schermo mobile */
-  .home-triangle {
-    left: 50%;
-    top: 48%;
-    transform: translate(-50%, -50%);
-    width: 80px;
-    height: 80px;
-  }
-
-  .triangle-text {
-    font-size: clamp(10px, 2.5vw, 14px);
-  }
-
-  /* Pillole: dimensioni flessibili */
-  .pill {
-    width: auto;
-    height: auto;
-    padding: clamp(8px, 2vw, 14px) clamp(14px, 4vw, 24px);
-    font-size: clamp(11px, 3vw, 16px);
-    border-radius: 30px;
-    white-space: nowrap;
-  }
-
-  /* Posizioni pillole distribuite attorno al centro */
-  .pill--skills {
-    left: 52%;
-    top: 22%;
-  }
-
-  .pill--collaborations {
-    left: 42%;
-    top: 80%;
-  }
-
-  .pill--projects {
-    left: 65%;
-    top: 52%;
-  }
-
-  .pill--contacts {
-    left: 8%;
-    top: 30%;
-  }
-
-  .pill--experiences {
-    left: 8%;
-    top: 62%;
-  }
-
-  /* Logo hover visibile anche su touch (opzionale) */
-  .triangle-logo {
-    display: block;
-  }
+/* Will-change applicato solo durante la deriva attiva */
+.home-stage.is-drifting .home-pill {
+  will-change: transform;
 }

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- ITALIANO -->
   <url>
     <loc>https://paolocresto.github.io/portfolio/</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/"/>
@@ -9,70 +8,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://paolocresto.github.io/portfolio/"/>
   </url>
   <url>
-    <loc>https://paolocresto.github.io/portfolio/about-me/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/about-me/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/about-me/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/skills/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/skills/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/skills/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/projects/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/projects/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/projects/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/experiences/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/experiences/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/experiences/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/collaborations/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/collaborations/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/collaborations/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/contacts/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/contacts/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/contacts/"/>
-  </url>
-
-  <!-- ENGLISH -->
-  <url>
     <loc>https://paolocresto.github.io/portfolio/en/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/en/about-me/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/about-me/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/about-me/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/en/skills/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/skills/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/skills/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/en/projects/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/projects/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/projects/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/en/experiences/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/experiences/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/experiences/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/en/collaborations/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/collaborations/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/collaborations/"/>
-  </url>
-  <url>
-    <loc>https://paolocresto.github.io/portfolio/en/contacts/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/contacts/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://paolocresto.github.io/portfolio/contacts/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paolocresto.github.io/portfolio/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paolocresto.github.io/portfolio/"/>
   </url>
 </urlset>

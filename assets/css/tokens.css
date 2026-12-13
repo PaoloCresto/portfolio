@@ -1,13 +1,21 @@
 :root {
-  --u: min(100vw / 1440, 100dvh / 810);
+  /* Palette approvata */
   --c-orange: #ef5b01;
   --c-orange-light: #ff751f;
   --c-crimson: #bc0148;
   --c-crimson-dark: #95031b;
   --c-brown: #562000;
   --c-white: #feffff;
-}
 
+  /* Linee Home: spessore costante, mai scalato */
+  --line-w: 6px;
+
+  /* Unità di scena (sovrascritta nella media query mobile) */
+  --u: min(100vw / 1440, 100dvh / 810);
+
+  /* Easing per animazioni */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 @media (orientation: portrait), (max-width: 699px) {
   :root {
