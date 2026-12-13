@@ -1,14 +1,22 @@
+/* Token di progetto: palette, unità di scena, spessori. */
 :root {
-  --u: min(100vw / 1440, 100dvh / 810);
   --c-orange: #ef5b01;
   --c-orange-light: #ff751f;
   --c-crimson: #bc0148;
   --c-crimson-dark: #95031b;
   --c-brown: #562000;
   --c-white: #feffff;
+
+  /* Unità di scena: 1 unità = 1 px del viewBox del layout (desktop 1440x810). */
+  --u: min(100vw / 1440, 100dvh / 810);
+
+  /* Spessore delle linee della Home: costante, mai scalato. */
+  --line-w: 6px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-
+/* Layout mobile (viewBox 810x1440). */
 @media (orientation: portrait), (max-width: 699px) {
   :root {
     --u: min(100vw / 810, 100dvh / 1440);

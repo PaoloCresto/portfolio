@@ -1,47 +1,29 @@
-/* QR Code Container */
-.qr-container {
-  position: relative;
-  aspect-ratio: 1 / 1;
-}
-
-.qr-container .qr-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.qr-container .logo-overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 15%; /* Tra 12% e 20% come da specifiche */
-  height: 15%;
-  object-fit: contain;
-  background: var(--c-white); /* Garantisce contrasto e scansione */
-  border-radius: 50%;
-  padding: 5%;
-}
-
-/* Pillole e Bottoni */
-.pill, .button {
-  display: inline-flex;
+/* Pillola: bottone bianco a capsula con testo arancio Bold. */
+.pill {
+  display: flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
   min-width: 44px;
-  min-height: 44px; /* Target di tocco minimo */
-  cursor: pointer;
+  min-height: 44px;
+  background: var(--c-white);
+  color: var(--c-orange);
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 999px;
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 18) rgb(0 0 0 / 0.22);
 }
 
-/* Sfondi responsivi */
-.bg-responsive {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
+/* Pagina 404 */
+.error-page {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 40%, var(--c-orange-light), var(--c-orange) 45%, #070200 100%);
 }
+.error-page h1 { font-weight: 900; font-size: clamp(64px, 18vw, 160px); line-height: 1; }
+.error-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-weight: 700; }

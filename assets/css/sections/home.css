@@ -1,296 +1,190 @@
-/* assets/css/pages/home.css */
+/* HOME: scena a proporzione fissa (16:9 desktop, 9:16 mobile) centrata sull'immagine di sfondo.
+   Tutte le misure sono in unità --u (1 unità = 1 px del viewBox del layout). */
 
-.home-container {
+.section--home {
+  display: grid;
+  place-items: center;
+  background: #070200;
+}
+
+.home-stage {
   position: relative;
+  z-index: 1;
   width: calc(var(--u) * 1440);
-  min-height: calc(var(--u) * 810);
-  margin-inline: auto;
-  overflow: hidden;
+  height: calc(var(--u) * 810);
+  --line-w: 6px;
 }
 
-/* Gradiente radiale del layout: center(720,405) r=826.09 */
-.home-bg-gradient {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: radial-gradient(
-    circle calc(var(--u) * 826.09) at 50% 50%,
-    #ffece1 0%,
-    var(--c-orange) 50%,
-    #070200 100%
-  );
-}
-
-/* La foto del laptop va SOPRA il gradiente al 60% (dal layout) */
-.home-container .bg-responsive img {
-  opacity: 50%;
-}
-
-/* SVG per le linee dinamiche */
-.home-lines-dynamic {
+/* Linee: SVG in pixel reali (le coordinate sono calcolate da home.js). */
+.home-lines {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  overflow: visible;
   pointer-events: none;
+  z-index: 1;
+}
+.home-lines path {
+  fill: none;
+  stroke: var(--c-white);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.home-lines.is-drawing path {
+  animation: home-line-draw 900ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 120ms);
+}
+.home-lines.is-drawn path {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+@keyframes home-line-draw {
+  to { stroke-dashoffset: 0; }
 }
 
-.line-path {
-  opacity: 0;
-  animation: fadeInLine 0.6s ease-out forwards;
-}
-
-@keyframes fadeInLine {
-  from {
-    opacity: 0;
-    stroke-dashoffset: 1000;
-  }
-  to {
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Header e Titoli */
+/* Titolo e tagline */
 .home-header {
   position: absolute;
-  left: calc(var(--u) * 80);
-  top: calc(var(--u) * 90);
+  left: calc(var(--u) * 82);
+  top: calc(var(--u) * 74);
   z-index: 2;
 }
-
 .home-title {
-  margin: 0;
+  margin-left: calc(var(--u) * -5);
   font-weight: 900;
-  font-size: calc(var(--u) * 93);
-  line-height: 1;
-  color: var(--c-white);
+  font-size: calc(var(--u) * 89.5);
+  line-height: 1.1;
   white-space: nowrap;
+  text-transform: uppercase;
 }
-
 .home-title-crest {
   background: linear-gradient(90deg, var(--c-crimson) 0%, var(--c-brown) 100%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
 }
-
 .home-tagline {
-  margin: calc(var(--u) * 10) 0 0 0;
+  margin-top: calc(var(--u) * 10);
   font-weight: 400;
   font-style: italic;
-  font-size: max(14px, calc(var(--u) * 28));
-  letter-spacing: calc(var(--u) * 2.85);
-  line-height: 1;
-  color: var(--c-white);
+  font-size: calc(var(--u) * 26);
+  letter-spacing: 0.13em;
+  line-height: 1.2;
   white-space: nowrap;
+  text-transform: uppercase;
 }
 
-/* Pillole */
-.home-pills {
+/* Pillole: posizione e misura dal layout (home_geometry.json). */
+.home-pill {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-}
-
-.pill {
-  position: absolute;
-  width: calc(var(--u) * 289);
-  height: calc(var(--u) * 76);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--c-white);
-  color: var(--c-orange);
-  font-weight: 700;
-  font-size: max(14px, calc(var(--u) * 24));
-  letter-spacing: calc(var(--u) * 1);
-  border-radius: calc(var(--u) * 58);
-  text-decoration: none;
-  transition: transform 0.2s;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
   z-index: 3;
+  min-width: 0;
+  min-height: 0;
+  font-size: max(11px, calc(var(--u) * 22));
+  letter-spacing: 0.02em;
 }
-
-.pill:hover,
-.pill:focus-visible {
-  transform: translateY(-2px);
+/* Area di tocco di almeno 44 px senza cambiare la misura disegnata nel layout. */
+@media (pointer: coarse) {
+  .home-pill::after {
+    content: "";
+    position: absolute;
+    inset: -7px -4px;
+  }
 }
+.home-pill[data-pill="skills"]         { --x: 1116; --y: 160; --w: 242; --h: 69; }
+.home-pill[data-pill="collaborations"] { --x: 878;  --y: 257; --w: 240; --h: 69; }
+.home-pill[data-pill="contacts"]       { --x: 82;   --y: 292; --w: 241; --h: 70; }
+.home-pill[data-pill="projects"]       { --x: 995;  --y: 508; --w: 242; --h: 70; }
+.home-pill[data-pill="experiences"]    { --x: 230;  --y: 545; --w: 242; --h: 69; }
 
-/* Posizioni pillole con coordinate esatte */
-.pill--skills {
-  left: calc(var(--u) * 1050);
-  top: calc(var(--u) * 137.5);
-}
-
-.pill--collaborations {
-  left: calc(var(--u) * 970);
-  top: calc(var(--u) * 450);
-}
-
-.pill--projects {
-  left: calc(var(--u) * 680);
-  top: calc(var(--u) * 640);
-}
-
-.pill--contacts {
-  left: calc(var(--u) * 75.8);
-  top: calc(var(--u) * 260.7);
-}
-
-.pill--experiences {
-  left: calc(var(--u) * 140);
-  top: calc(var(--u) * 550);
-}
-
-/* Triangolo centrale (mantenuto così com'è) */
+/* Triangolo centrale */
 .home-triangle {
   position: absolute;
-  left: calc(var(--u) * 691);
-  top: calc(var(--u) * 405);
-  transform: translate(-50%, -50%);
-  width: calc(var(--u) * 155);
-  height: calc(var(--u) * 155);
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition: transform 0.3s ease;
-}
-
-.home-triangle:hover,
-.home-triangle:focus-visible {
-  transform: translate(-50%, -50%) scale(1.08);
-}
-
-.triangle-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-
-.triangle-text {
-  position: relative;
-  z-index: 2;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
-  font-size: max(20px, calc(var(--u) * 14));
+  left: calc(var(--u) * 626);
+  top: calc(var(--u) * 327);
+  width: calc(var(--u) * 165);
+  height: calc(var(--u) * 157);
+  z-index: 4;
+  display: grid;
+  place-items: center;
   color: var(--c-orange);
-  transition: opacity 0.3s ease;
-  text-align: center;
-  line-height: 1;
-  padding-right: 15px;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out);
 }
-
-.triangle-logo {
+.home-triangle-shape {
+  position: absolute;
+  left: 0;
+  top: -1.7%;
+  width: 100%;
+  height: 103%;
+}
+.home-triangle-label,
+.home-triangle-logo {
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+.home-triangle-label {
+  padding-right: calc(var(--u) * 14);
+  font-weight: 700;
+  font-size: max(11px, calc(var(--u) * 19));
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+}
+.home-triangle-logo {
   position: absolute;
   width: 50%;
-  height: 50%;
-  z-index: 3;
+  height: auto;
+  left: 21%;
+  top: 27%;
   opacity: 0;
-  transition: opacity 0.3s ease;
   pointer-events: none;
-  padding-right: 30px;
 }
-
-/* Hover: nascondi il testo, mostra il logo */
 @media (hover: hover) and (pointer: fine) {
-  .home-triangle:hover .triangle-text,
-  .home-triangle:focus-visible .triangle-text {
-    opacity: 0;
-  }
-
-  .home-triangle:hover .triangle-logo,
-  .home-triangle:focus-visible .triangle-logo {
-    opacity: 1;
-  }
+  .home-triangle:hover,
+  .home-triangle:focus-visible { transform: scale(1.04); }
+  .home-triangle:hover .home-triangle-label,
+  .home-triangle:focus-visible .home-triangle-label { opacity: 0; }
+  .home-triangle:hover .home-triangle-logo,
+  .home-triangle:focus-visible .home-triangle-logo { opacity: 1; }
 }
 
-/* ===== MOBILE ===== */
+/* Mobile: viewBox 810x1440 */
 @media (orientation: portrait), (max-width: 699px) {
-  .home-container {
-    width: 100vw;
-    min-height: 100vh;
+  .home-stage {
+    width: calc(var(--u) * 810);
+    height: calc(var(--u) * 1440);
   }
-
-  /* MOSTRA le linee anche su mobile (rimuovi display: none) */
-  .home-lines-dynamic {
-    display: block;
-  }
-
-  /* Titolo responsive */
   .home-header {
-    left: 5%;
-    top: 8%;
+    left: calc(var(--u) * 86);
+    top: calc(var(--u) * 85);
   }
-
-  .home-title {
-    font-size: clamp(32px, 9vw, 48px);
-    white-space: normal;
-    line-height: 1.1;
-  }
-
+  .home-title { font-size: calc(var(--u) * 83.5); }
+  .home-title-crest { background: none; color: var(--c-orange); -webkit-text-fill-color: currentColor; }
   .home-tagline {
-    font-size: clamp(12px, 3.5vw, 18px);
-    letter-spacing: 0.5px;
-    margin-top: 8px;
+    margin-top: calc(var(--u) * 12);
+    padding-left: calc(var(--u) * 105);
+    font-size: calc(var(--u) * 32.4);
+    letter-spacing: 0;
   }
-
-  /* Triangolo al centro dello schermo mobile */
+  .home-pill[data-pill="collaborations"] { --x: 290; --y: 358;  --w: 239; --h: 69; }
+  .home-pill[data-pill="contacts"]       { --x: 101; --y: 489;  --w: 241; --h: 70; }
+  .home-pill[data-pill="skills"]         { --x: 487; --y: 490;  --w: 241; --h: 69; }
+  .home-pill[data-pill="experiences"]    { --x: 74;  --y: 1012; --w: 242; --h: 69; }
+  .home-pill[data-pill="projects"]       { --x: 487; --y: 958;  --w: 241; --h: 70; }
   .home-triangle {
-    left: 50%;
-    top: 48%;
-    transform: translate(-50%, -50%);
-    width: 80px;
-    height: 80px;
+    left: calc(var(--u) * 321);
+    top: calc(var(--u) * 676);
+    width: calc(var(--u) * 217);
+    height: calc(var(--u) * 208);
   }
-
-  .triangle-text {
-    font-size: clamp(10px, 2.5vw, 14px);
-  }
-
-  /* Pillole: dimensioni flessibili */
-  .pill {
-    width: auto;
-    height: auto;
-    padding: clamp(8px, 2vw, 14px) clamp(14px, 4vw, 24px);
-    font-size: clamp(11px, 3vw, 16px);
-    border-radius: 30px;
-    white-space: nowrap;
-  }
-
-  /* Posizioni pillole distribuite attorno al centro */
-  .pill--skills {
-    left: 52%;
-    top: 22%;
-  }
-
-  .pill--collaborations {
-    left: 42%;
-    top: 80%;
-  }
-
-  .pill--projects {
-    left: 65%;
-    top: 52%;
-  }
-
-  .pill--contacts {
-    left: 8%;
-    top: 30%;
-  }
-
-  .pill--experiences {
-    left: 8%;
-    top: 62%;
-  }
-
-  /* Logo hover visibile anche su touch (opzionale) */
-  .triangle-logo {
-    display: block;
-  }
+  .home-triangle-label { font-size: max(11px, calc(var(--u) * 26)); }
 }

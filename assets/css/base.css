@@ -1,31 +1,62 @@
-/* Font Face */
 @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
 
-/* Skip Link */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--c-white);
+  background: #070200;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+img, svg { display: block; }
+
 .skip-link {
   position: absolute;
   top: -100px;
   left: 0;
+  z-index: 1000;
+  padding: 8px 16px;
   background: var(--c-orange);
   color: var(--c-white);
-  padding: 8px 16px;
-  z-index: 1000;
-  font-weight: bold;
+  font-weight: 700;
 }
 .skip-link:focus { top: 0; }
 
-/* Background Picture Fix */
-.bg-responsive {
+:focus-visible {
+  outline: 3px solid var(--c-white);
+  outline-offset: 3px;
+}
+
+/* Sezione: alta almeno quanto lo schermo, può crescere se i testi lo richiedono. */
+.section {
+  position: relative;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  overflow: clip;
+}
+
+/* Sfondo a immagine: copre la sezione, sta dietro al contenuto. */
+.section-bg {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  overflow: hidden;
+  z-index: 0;
 }
-.bg-responsive img {
+.section-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
