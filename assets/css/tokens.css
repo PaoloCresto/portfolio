@@ -10,6 +10,9 @@
   /* Unità di scena: 1 unità = 1 px del viewBox del layout (desktop 1440x810). */
   --u: min(100vw / 1440, 100dvh / 810);
 
+  /* Unità delle sezioni: 1 unità = 1 px del viewBox 1920x1080 (desktop) o 1080x1920 (mobile). */
+  --s: calc(var(--u) * 0.75);
+
   /* Spessore delle linee della Home: costante, mai scalato. */
   --line-w: 6px;
 

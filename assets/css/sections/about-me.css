@@ -1,0 +1,174 @@
+/* ABOUT: scena a proporzione fissa 1920x1080 (desktop) / 1080x1920 (mobile), misure in unità --s. */
+
+.section--about {
+  display: grid;
+  place-items: center;
+  background: #070200;
+  color: var(--c-white);
+}
+
+.about-stage {
+  position: relative;
+  width: calc(var(--s) * 1920);
+  height: calc(var(--s) * 1080);
+  background: radial-gradient(
+    circle calc(var(--s) * 916) at 50% 49.95%,
+    #ffece1 0%, #fabb96 17%, #f48b4c 33%, #ee5b01 50%, #a03d01 67%, #542000 83%, #070200 100%
+  );
+}
+
+/* Pannello sinistro cremisi → marrone, esteso fino al bordo della finestra. */
+.about-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, #98021c 0%, #8d0718 16%, #820c13 34%, #77110e 50%, #6c160a 66%, #601b05 84%, #552000 100%);
+}
+.about-panel::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 0;
+  bottom: 0;
+  width: 100vw;
+  background: #98021c;
+}
+
+.about-title {
+  position: absolute;
+  left: calc(var(--s) * 108);
+  top: calc(var(--s) * 221);
+  margin: 0;
+  font-weight: 900;
+  font-size: calc(var(--s) * 126);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about-text {
+  position: absolute;
+  left: calc(var(--s) * 108);
+  top: calc(var(--s) * 352);
+  width: calc(var(--s) * 750);
+  margin: 0;
+  font-size: max(14px, calc(var(--s) * 22));
+  line-height: calc(30 / 22);
+  font-weight: 400;
+}
+.about-bg { display: none; }
+.about-text strong { font-weight: 900; }
+.about-text strong em { font-style: italic; font-weight: 700; }
+.about-text--mobile { display: none; }
+
+.about-cta {
+  position: absolute;
+  margin: 0;
+  color: var(--c-orange-light);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.about-cta--desktop {
+  left: calc(var(--s) * 108);
+  top: calc(var(--s) * 940);
+  font-size: max(14px, calc(var(--s) * 26));
+  line-height: 1.2;
+}
+.about-cta--mobile { display: none; }
+
+/* Video: riquadro arancio. Finché il video non esiste mostra WORK IN PROGRESS. */
+.about-media { position: absolute; inset: 0; pointer-events: none; }
+.about-video {
+  position: absolute;
+  left: calc(var(--s) * 1066.8);
+  top: calc(var(--s) * 108);
+  width: calc(var(--s) * 745.2);
+  height: calc(var(--s) * 864);
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--s) * 52);
+  background: var(--c-orange);
+  pointer-events: auto;
+}
+.about-video-wip {
+  margin: 0;
+  padding: 0 1em;
+  text-align: center;
+  font-weight: 900;
+  font-size: max(14px, calc(var(--s) * 46));
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Mobile: il testo può essere più lungo del riquadro del layout (minimo 14px), quindi la scena cresce in altezza. */
+@media (orientation: portrait), (max-width: 699px) {
+  .section--about { place-items: start center; }
+  .about-bg { display: block; }
+  .about-stage {
+    width: calc(var(--s) * 1080);
+    height: auto;
+    min-height: calc(var(--s) * 1920);
+    display: flex;
+    flex-direction: column;
+    background: none;
+  }
+  .about-panel {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: calc(var(--s) * 1093);
+    padding: calc(var(--s) * 108) calc(var(--s) * 94) calc(var(--s) * 50) calc(var(--s) * 108);
+    background: linear-gradient(90deg, #97021c 0%, #820c13 34%, #6d150a 66%, #581f01 100%);
+  }
+  .about-panel::before { display: none; }
+  .about-title {
+    position: static;
+    margin: 0 0 calc(var(--s) * 30);
+    text-align: right;
+    font-size: calc(var(--s) * 133);
+  }
+  .about-text {
+    position: static;
+    width: auto;
+    font-size: max(14px, calc(var(--s) * 34));
+    line-height: calc(46 / 34);
+  }
+  .about-text--desktop, .about-cta--desktop { display: none; }
+  .about-text--mobile { display: block; }
+  .about-media {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 calc(var(--s) * 107) calc(var(--s) * 107);
+    pointer-events: auto;
+  }
+  .about-cta--mobile {
+    display: flex;
+    position: static;
+    align-items: center;
+    gap: 0.6em;
+    margin: calc(var(--s) * 35) 0 calc(var(--s) * 40) calc(var(--s) * 1);
+    color: var(--c-white);
+    font-size: max(14px, calc(var(--s) * 30));
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .about-arrow { width: 0.9em; height: auto; flex: none; }
+  .about-video {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    flex: 1;
+    min-height: calc(var(--s) * 608);
+    border-radius: calc(var(--s) * 100);
+  }
+  .about-video-wip { font-size: max(14px, calc(var(--s) * 56)); }
+}

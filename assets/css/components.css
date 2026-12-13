@@ -27,3 +27,142 @@
 }
 .error-page h1 { font-weight: 900; font-size: clamp(64px, 18vw, 160px); line-height: 1; }
 .error-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-weight: 700; }
+
+/* Icone dello sprite: altezza dal contesto, larghezza dall'aspetto del glifo. */
+.ic { display: block; fill: currentColor; flex: none; }
+
+/* Barra di navigazione (7 icone). Misure in unità --s, impostate dalla sezione:
+   --nx/--ny posizione, --np passo, --nh altezza icona, --nr-y/--nr-h linea. */
+.site-nav {
+  position: absolute;
+  left: calc(var(--s) * var(--nx));
+  top: calc(var(--s) * var(--ny));
+  display: grid;
+  grid-template-columns: repeat(7, calc(var(--s) * var(--np)));
+  height: calc(var(--s) * (var(--nr-y) + var(--nr-h)));
+  color: var(--nav-color, var(--c-white));
+  z-index: 5;
+}
+.site-nav a {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
+}
+.site-nav .ic { height: calc(var(--s) * var(--nh)); width: auto; }
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--s) * var(--nr-y));
+  left: 0;
+  right: 0;
+  height: calc(var(--s) * var(--nr-h));
+  background: currentColor;
+}
+.site-nav a:first-child::after { left: calc(var(--s) * (var(--np) - var(--nh)) / 2); }
+.site-nav a:last-child::after { right: calc(var(--s) * (var(--np) - var(--nh)) / 2); }
+/* Voce attiva: al posto della linea, un punto. */
+.site-nav a[aria-current="page"]::after {
+  left: 50%;
+  right: auto;
+  width: calc(var(--s) * var(--nd));
+  height: calc(var(--s) * var(--nd));
+  top: calc(var(--s) * (var(--nr-y) + var(--nr-h) / 2 - var(--nd) / 2));
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+/* Pulsante MENU (solo mobile): icona della sezione + etichetta sotto. */
+.menu-btn {
+  position: absolute;
+  left: calc(var(--s) * var(--mx));
+  top: calc(var(--s) * var(--my));
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--s) * 8);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--menu-color, var(--c-white));
+  font: 700 max(12px, calc(var(--s) * 24))/1 'Poppins', sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.menu-btn .ic { height: calc(var(--s) * var(--mh, 98)); width: auto; }
+
+/* Menu a schermo intero (mobile), opaco. */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--c-white);
+  background: linear-gradient(90deg, #97021c 0%, #6d150a 66%, #581f01 100%);
+}
+.menu::backdrop { background: #581f01; }
+.menu[open] { display: grid; place-items: center; }
+.menu-inner {
+  width: min(100%, calc(var(--s) * 1080));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--s) * 70);
+}
+.menu-title {
+  font-weight: 900;
+  font-size: calc(var(--s) * 137);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.menu-list { display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 78); margin: 0; padding: 0; list-style: none; }
+.menu-list a {
+  display: block;
+  padding: calc(var(--s) * 10) calc(var(--s) * 20);
+  color: var(--c-white);
+  font-size: max(16px, calc(var(--s) * 58));
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.menu-list a::before { content: "- "; }
+.menu-list a::after { content: " -"; }
+.menu-list a[aria-current="page"] { color: var(--c-orange); font-weight: 700; }
+.menu-close {
+  width: calc(var(--s) * 87);
+  height: calc(var(--s) * 87);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-white);
+  cursor: pointer;
+}
+.menu-close svg { width: 100%; height: 100%; }
+
+@media (orientation: portrait), (max-width: 699px) {
+  .site-nav:not(.site-nav--bar) { display: none; }
+  .menu-btn { display: flex; }
+}
+
+/* Iride: transizione tra sezioni (View Transitions), cerchio che si apre dal punto toccato. */
+@supports (view-transition-name: none) {
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: iris-open 650ms var(--ease-out) both; }
+  @keyframes iris-open {
+    from { clip-path: circle(0 at var(--iris-x, 50%) var(--iris-y, 50%)); }
+    to { clip-path: circle(var(--iris-r, 150vmax) at var(--iris-x, 50%) var(--iris-y, 50%)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
