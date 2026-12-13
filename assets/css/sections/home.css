@@ -1,110 +1,190 @@
-#home {
-  position: relative;
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden; /* Contiene gli elementi assoluti senza influenzare lo scroll del documento */
-}
+/* HOME: scena a proporzione fissa (16:9 desktop, 9:16 mobile) centrata sull'immagine di sfondo.
+   Tutte le misure sono in unità --u (1 unità = 1 px del viewBox del layout). */
 
-.home-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+.section--home {
+  display: grid;
+  place-items: center;
+  background: #070200;
 }
 
 .home-stage {
   position: relative;
+  z-index: 1;
   width: calc(var(--u) * 1440);
   height: calc(var(--u) * 810);
+  --line-w: 6px;
 }
 
+/* Linee: SVG in pixel reali (le coordinate sono calcolate da home.js). */
+.home-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.home-lines path {
+  fill: none;
+  stroke: var(--c-white);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.home-lines.is-drawing path {
+  animation: home-line-draw 900ms var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 120ms);
+}
+.home-lines.is-drawn path {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+@keyframes home-line-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Titolo e tagline */
+.home-header {
+  position: absolute;
+  left: calc(var(--u) * 82);
+  top: calc(var(--u) * 74);
+  z-index: 2;
+}
+.home-title {
+  margin-left: calc(var(--u) * -5);
+  font-weight: 900;
+  font-size: calc(var(--u) * 89.5);
+  line-height: 1.1;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.home-title-crest {
+  background: linear-gradient(90deg, var(--c-crimson) 0%, var(--c-brown) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.home-tagline {
+  margin-top: calc(var(--u) * 10);
+  font-weight: 400;
+  font-style: italic;
+  font-size: calc(var(--u) * 26);
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* Pillole: posizione e misura dal layout (home_geometry.json). */
+.home-pill {
+  position: absolute;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
+  z-index: 3;
+  min-width: 0;
+  min-height: 0;
+  font-size: max(11px, calc(var(--u) * 22));
+  letter-spacing: 0.02em;
+}
+/* Area di tocco di almeno 44 px senza cambiare la misura disegnata nel layout. */
+@media (pointer: coarse) {
+  .home-pill::after {
+    content: "";
+    position: absolute;
+    inset: -7px -4px;
+  }
+}
+.home-pill[data-pill="skills"]         { --x: 1116; --y: 160; --w: 242; --h: 69; }
+.home-pill[data-pill="collaborations"] { --x: 878;  --y: 257; --w: 240; --h: 69; }
+.home-pill[data-pill="contacts"]       { --x: 82;   --y: 292; --w: 241; --h: 70; }
+.home-pill[data-pill="projects"]       { --x: 995;  --y: 508; --w: 242; --h: 70; }
+.home-pill[data-pill="experiences"]    { --x: 230;  --y: 545; --w: 242; --h: 69; }
+
+/* Triangolo centrale */
+.home-triangle {
+  position: absolute;
+  left: calc(var(--u) * 626);
+  top: calc(var(--u) * 327);
+  width: calc(var(--u) * 165);
+  height: calc(var(--u) * 157);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  color: var(--c-orange);
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out);
+}
+.home-triangle-shape {
+  position: absolute;
+  left: 0;
+  top: -1.7%;
+  width: 100%;
+  height: 103%;
+}
+.home-triangle-label,
+.home-triangle-logo {
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+.home-triangle-label {
+  padding-right: calc(var(--u) * 14);
+  font-weight: 700;
+  font-size: max(11px, calc(var(--u) * 19));
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+}
+.home-triangle-logo {
+  position: absolute;
+  width: 50%;
+  height: auto;
+  left: 21%;
+  top: 27%;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-triangle:hover,
+  .home-triangle:focus-visible { transform: scale(1.04); }
+  .home-triangle:hover .home-triangle-label,
+  .home-triangle:focus-visible .home-triangle-label { opacity: 0; }
+  .home-triangle:hover .home-triangle-logo,
+  .home-triangle:focus-visible .home-triangle-logo { opacity: 1; }
+}
+
+/* Mobile: viewBox 810x1440 */
 @media (orientation: portrait), (max-width: 699px) {
   .home-stage {
     width: calc(var(--u) * 810);
     height: calc(var(--u) * 1440);
   }
-}
-
-.home-pill,
-.home-triangle {
-  position: absolute;
-  z-index: 2;
-}
-
-.home-pill {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-}
-
-.home-pill-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.3s var(--ease-standard);
-}
-
-.home-pill:hover .home-pill-inner,
-.home-pill:focus-visible .home-pill-inner {
-  transform: translateY(-2px);
-}
-
-.home-triangle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.3s var(--ease-standard);
-}
-
-.home-triangle:hover,
-.home-triangle:focus-visible {
-  transform: scale(1.03);
-}
-
-.triangle-text,
-.triangle-logo {
-  position: absolute;
-  transition: opacity 0.3s var(--ease-standard);
-}
-
-.triangle-logo {
-  opacity: 0;
-  width: 60%;
-  height: 60%;
-}
-
-.home-triangle:hover .triangle-logo,
-.home-triangle:focus-visible .triangle-logo {
-  opacity: 1;
-}
-
-.home-triangle:hover .triangle-text,
-.home-triangle:focus-visible .triangle-text {
-  opacity: 0;
-}
-
-/* Animazione linee */
-.home-lines path {
-  transition: stroke-dashoffset 900ms ease-out;
-}
-
-.home-lines path.is-drawn {
-  stroke-dasharray: none !important;
-  stroke-dashoffset: 0 !important;
-  transition: none !important;
-}
-
-/* Will-change applicato solo durante la deriva attiva */
-.home-stage.is-drifting .home-pill {
-  will-change: transform;
+  .home-header {
+    left: calc(var(--u) * 86);
+    top: calc(var(--u) * 85);
+  }
+  .home-title { font-size: calc(var(--u) * 83.5); }
+  .home-title-crest { background: none; color: var(--c-orange); -webkit-text-fill-color: currentColor; }
+  .home-tagline {
+    margin-top: calc(var(--u) * 12);
+    padding-left: calc(var(--u) * 105);
+    font-size: calc(var(--u) * 32.4);
+    letter-spacing: 0;
+  }
+  .home-pill[data-pill="collaborations"] { --x: 290; --y: 358;  --w: 239; --h: 69; }
+  .home-pill[data-pill="contacts"]       { --x: 101; --y: 489;  --w: 241; --h: 70; }
+  .home-pill[data-pill="skills"]         { --x: 487; --y: 490;  --w: 241; --h: 69; }
+  .home-pill[data-pill="experiences"]    { --x: 74;  --y: 1012; --w: 242; --h: 69; }
+  .home-pill[data-pill="projects"]       { --x: 487; --y: 958;  --w: 241; --h: 70; }
+  .home-triangle {
+    left: calc(var(--u) * 321);
+    top: calc(var(--u) * 676);
+    width: calc(var(--u) * 217);
+    height: calc(var(--u) * 208);
+  }
+  .home-triangle-label { font-size: max(11px, calc(var(--u) * 26)); }
 }
