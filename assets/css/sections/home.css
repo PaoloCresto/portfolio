@@ -131,6 +131,7 @@
 .home-triangle-logo {
   position: relative;
   transition: opacity 0.3s ease;
+   padding: 20px;
 }
 .home-triangle-label {
   padding-right: calc(var(--u) * 14);
