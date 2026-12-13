@@ -1,0 +1,253 @@
+/* SKILLS: scena 1920x1080 (desktop) / 1080x1920 (mobile), misure in unità --s.
+   Tre stati (data-state): overview, brand-design, personal-trainer. In ogni stato cambiano entrambi i pannelli. */
+
+.section--skills {
+  display: grid;
+  place-items: center;
+  background: #070200;
+  color: var(--c-white);
+}
+
+.skills-stage {
+  position: relative;
+  width: calc(var(--s) * 1920);
+  height: calc(var(--s) * 1080);
+  background: radial-gradient(circle calc(var(--s) * 918) at 50% 50%, #ffece1 0%, #f7a371 25%, #ee5b01 50%, #7a2e00 75%, #070200 100%);
+}
+
+.sk-card {
+  position: absolute;
+  left: calc(var(--s) * 108);
+  top: calc(var(--s) * 108);
+  width: calc(var(--s) * 1704);
+  height: calc(var(--s) * 864);
+  border-radius: calc(var(--s) * 56);
+  background: linear-gradient(90deg, #9a011d 0%, #890916 25%, #78100f 50%, #671807 75%, #552000 100%);
+}
+
+.sk-title {
+  position: absolute;
+  left: calc(var(--s) * 47);
+  top: calc(var(--s) * 52);
+  margin: 0;
+  font-weight: 900;
+  font-size: calc(var(--s) * 100);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Parti che cambiano tra desktop e mobile */
+.lbl-m { display: none; }
+
+/* Viste */
+.sk-view { display: none; }
+.section--skills[data-state="overview"] .sk-view--overview,
+.section--skills[data-state="brand-design"] .sk-view--brand,
+.section--skills[data-state="personal-trainer"] .sk-view--trainer { display: block; }
+
+.sk-left {
+  position: absolute;
+  left: calc(var(--s) * 49);
+  top: calc(var(--s) * 205);
+  width: calc(var(--s) * 655);
+}
+.sk-left p, .sk-left h3 { margin: 0; }
+
+.sk-right {
+  position: absolute;
+  left: calc(var(--s) * 775);
+  top: calc(var(--s) * 210);
+  width: calc(var(--s) * 879);
+  height: calc(var(--s) * 608);
+  border-radius: calc(var(--s) * 70);
+  background: var(--c-crimson);
+}
+
+/* -- Panoramica */
+.sk-view--overview .sk-left { font-size: max(14px, calc(var(--s) * 24)); line-height: calc(39 / 24); font-weight: 400; }
+.sk-view--overview .sk-left strong { font-weight: 700; text-transform: uppercase; }
+
+.sk-right--choose { display: block; }
+.sk-choice {
+  position: absolute;
+  left: calc(var(--s) * 33);
+  width: calc(var(--s) * 817);
+  height: calc(var(--s) * 262);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--s) * 4);
+  border-radius: calc(var(--s) * 70);
+  background: var(--c-orange);
+  color: var(--c-white);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 300ms var(--ease-out), background-color 300ms;
+}
+.sk-choice:first-child { top: calc(var(--s) * 31); }
+.sk-choice:last-child { top: calc(var(--s) * 319); }
+.sk-choice-a { font-weight: 700; font-size: max(14px, calc(var(--s) * 40)); line-height: 1.15; }
+.sk-choice strong { color: var(--c-crimson-dark); font-weight: 700; font-size: max(14px, calc(var(--s) * 40)); line-height: 1.15; }
+.sk-choice-cta { margin-top: calc(var(--s) * 28); font-size: max(14px, calc(var(--s) * 32)); font-weight: 400; }
+.sk-choice:hover, .sk-choice:focus-visible { transform: scale(1.015); background: var(--c-orange-light); }
+
+/* -- Brand design */
+.sk-view--brand .sk-left { top: calc(var(--s) * 217); }
+.sk-h { font-weight: 900; font-size: max(14px, calc(var(--s) * 37)); line-height: calc(48 / 37); text-transform: uppercase; }
+.sk-sub { font-weight: 700; font-size: max(14px, calc(var(--s) * 32)); line-height: 1.3; text-transform: uppercase; }
+.sk-view--brand .sk-sub { margin-top: calc(var(--s) * 51) !important; }
+.sk-view--brand .sk-body { margin-top: calc(var(--s) * 34) !important; font-size: max(14px, calc(var(--s) * 25)); }
+.sk-body { font-size: max(14px, calc(var(--s) * 26)); line-height: calc(36 / 26); text-transform: uppercase; }
+.sk-body b { font-weight: 900; }
+
+.sk-levels { margin: 0; padding: 0; list-style: none; }
+.sk-level {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--s) * 100);
+  display: block;
+}
+.sk-level--ai { top: calc(var(--s) * 56); }
+.sk-level--ps { top: calc(var(--s) * 190); }
+.sk-level--id { top: calc(var(--s) * 326); }
+.sk-level--code { top: calc(var(--s) * 461); }
+.sk-tool { position: absolute; left: calc(var(--s) * 58); top: 0; width: calc(var(--s) * 100); height: calc(var(--s) * 100); color: var(--c-brown); }
+.sk-level--code .sk-tool { color: var(--c-brown); }
+.sk-tool .ic { width: 100%; height: 100%; }
+.sk-num, .sk-max {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  font-style: italic;
+  font-size: max(14px, calc(var(--s) * 32));
+  line-height: 1;
+}
+.sk-num { left: calc(var(--s) * 217); color: var(--c-orange-light); }
+.sk-max { left: calc(var(--s) * 759); color: var(--c-white); }
+.sk-bar {
+  position: absolute;
+  left: calc(var(--s) * 314);
+  top: 50%;
+  width: calc(var(--s) * 392);
+  height: calc(var(--s) * 10);
+  transform: translateY(-50%);
+  border-radius: 99px;
+  background: var(--c-orange-light);
+  overflow: hidden;
+}
+.sk-bar i {
+  display: block;
+  width: calc(var(--v) * 1%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c-white);
+  transform-origin: left center;
+}
+.sk-ring { display: none; }
+
+/* Animazione di ingresso delle barre */
+.section--skills[data-state="brand-design"] .sk-bar i { animation: sk-fill 900ms var(--ease-out) 150ms both; }
+@keyframes sk-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* -- Personal trainer */
+.sk-view--trainer .sk-left { top: calc(var(--s) * 202); width: calc(var(--s) * 655); }
+.sk-view--trainer .sk-h { font-size: max(14px, calc(var(--s) * 37)); line-height: calc(58 / 37); }
+.sk-view--trainer .sk-sub { font-size: max(14px, calc(var(--s) * 32)); line-height: calc(40 / 32); }
+.sk-view--trainer .sk-body { font-size: max(14px, calc(var(--s) * 27)); line-height: calc(41 / 27); }
+.sk-right--trainer { padding: calc(var(--s) * 90) calc(var(--s) * 120) 0 calc(var(--s) * 106); }
+.sk-h2 { margin: 0; font-weight: 900; font-size: max(14px, calc(var(--s) * 39)); line-height: calc(48 / 39); text-transform: uppercase; }
+.sk-right--trainer p { margin: calc(var(--s) * 64) 0 0; font-size: max(14px, calc(var(--s) * 40)); line-height: calc(54 / 40); text-transform: uppercase; }
+
+/* Mobile: la scena cresce in altezza, i testi mantengono il minimo di 14px. */
+@media (orientation: portrait), (max-width: 699px) {
+  .section--skills { place-items: start center; }
+  .skills-stage {
+    width: calc(var(--s) * 1080);
+    height: auto;
+    min-height: calc(var(--s) * 1920);
+    padding: calc(var(--s) * 108);
+    background: radial-gradient(circle calc(var(--s) * 918) at 50% 50%, #ffece1 0%, #f7a371 25%, #ee5b01 50%, #7a2e00 75%, #070200 100%);
+  }
+  .lbl-d { display: none; }
+  .lbl-m { display: inline; }
+  .sk-card {
+    position: relative;
+    left: auto; top: auto;
+    width: 100%;
+    height: auto;
+    min-height: calc(var(--s) * 1704);
+    padding: calc(var(--s) * 90) calc(var(--s) * 97) calc(var(--s) * 90);
+    border-radius: calc(var(--s) * 70);
+    background: linear-gradient(90deg, #9a011d 0%, #890916 25%, #78100f 50%, #671807 75%, #552000 100%);
+  }
+  .sk-title { position: static; font-size: calc(var(--s) * 76); line-height: 1.6; margin: calc(var(--s) * 8) 0 calc(var(--s) * 50); }
+  .sk-view.sk-view { display: none; }
+  .section--skills[data-state="overview"] .sk-view--overview,
+  .section--skills[data-state="brand-design"] .sk-view--brand,
+  .section--skills[data-state="personal-trainer"] .sk-view--trainer { display: block; }
+  .sk-left, .sk-view--brand .sk-left, .sk-view--trainer .sk-left { position: static; width: auto; }
+  .sk-right { position: static; left: auto; top: auto; width: auto; height: auto; background: none; border-radius: 0; }
+
+  /* Panoramica */
+  .sk-view--overview .sk-left { font-size: max(14px, calc(var(--s) * 28)); line-height: calc(40 / 28); text-transform: uppercase; }
+  .sk-view--overview .sk-left p + p { margin-top: 0; }
+  .sk-right--choose {
+    position: relative;
+    margin-top: calc(var(--s) * 60);
+    padding-top: calc(var(--s) * 94);
+    display: grid;
+    grid-template-columns: calc(var(--s) * 248) calc(var(--s) * 248);
+    justify-content: space-between;
+    background: none;
+    border-top: calc(var(--s) * 14) solid var(--c-crimson);
+  }
+  .sk-right--choose::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - var(--s) * 7);
+    top: 0;
+    width: calc(var(--s) * 14);
+    height: calc(var(--s) * 342);
+    background: var(--c-crimson);
+  }
+  .sk-choice { position: static; width: auto; height: calc(var(--s) * 248); padding: 0 calc(var(--s) * 8); border-radius: calc(var(--s) * 48); gap: calc(var(--s) * 4); }
+  .sk-choice-a, .sk-choice strong { font-size: max(14px, calc(var(--s) * 28)); }
+  .sk-choice-a { color: var(--c-white); }
+  .sk-choice-cta { display: none; }
+
+  /* Brand design */
+  .sk-h { font-size: max(14px, calc(var(--s) * 38)); line-height: calc(48 / 38); }
+  .sk-view--brand .sk-sub { margin-top: calc(var(--s) * 36) !important; font-size: max(14px, calc(var(--s) * 30)); }
+  .sk-view--brand .sk-body { margin-top: calc(var(--s) * 30) !important; font-size: max(14px, calc(var(--s) * 28)); line-height: calc(40 / 28); }
+  .sk-right--levels { margin-top: calc(var(--s) * 70); padding-top: calc(var(--s) * 60); border-top: calc(var(--s) * 14) solid var(--c-crimson); }
+  .sk-levels { display: grid; grid-template-columns: repeat(4, 1fr); margin-inline: calc(var(--s) * -40); }
+  .sk-level { position: static; height: auto; display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 46); }
+  .sk-tool { position: static; width: calc(var(--s) * 100); height: calc(var(--s) * 100); }
+  .sk-level--ai .sk-tool, .sk-level--ps .sk-tool, .sk-level--id .sk-tool { color: inherit; }
+  .sk-level--code .sk-tool { color: var(--c-crimson); }
+  .sk-num, .sk-max, .sk-bar { display: none; }
+  .sk-ring {
+    display: grid;
+    place-items: center;
+    width: calc(var(--s) * 192);
+    height: calc(var(--s) * 192);
+    border: calc(var(--s) * 22) solid var(--c-orange-light);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: max(14px, calc(var(--s) * 38));
+    line-height: 1;
+  }
+
+  /* Personal trainer */
+  .sk-view--trainer .sk-h { font-size: max(14px, calc(var(--s) * 42)); line-height: calc(54 / 42); }
+  .sk-view--trainer .sk-sub { margin-top: calc(var(--s) * 36); font-size: max(14px, calc(var(--s) * 31)); }
+  .sk-view--trainer .sk-body { text-transform: none; font-size: max(14px, calc(var(--s) * 27)); line-height: calc(40 / 27); margin-top: calc(var(--s) * 10); }
+  .sk-right--trainer { margin-top: calc(var(--s) * 56); padding: calc(var(--s) * 56) calc(var(--s) * 50); border-radius: calc(var(--s) * 70); background: var(--c-crimson); }
+  .sk-h2 { font-size: max(14px, calc(var(--s) * 38)); line-height: calc(48 / 38); }
+  .sk-right--trainer p { margin-top: calc(var(--s) * 20); text-transform: none; font-size: max(14px, calc(var(--s) * 34)); line-height: calc(46 / 34); }
+}

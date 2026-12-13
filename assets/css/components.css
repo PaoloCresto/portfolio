@@ -156,8 +156,8 @@
 
 /* Iride: transizione tra sezioni (View Transitions), cerchio che si apre dal punto toccato. */
 @supports (view-transition-name: none) {
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) { animation: iris-open 650ms var(--ease-out) both; }
+  html.vt-iris::view-transition-old(root) { animation: none; }
+  html.vt-iris::view-transition-new(root) { animation: iris-open 650ms var(--ease-out) both; }
   @keyframes iris-open {
     from { clip-path: circle(0 at var(--iris-x, 50%) var(--iris-y, 50%)); }
     to { clip-path: circle(var(--iris-r, 150vmax) at var(--iris-x, 50%) var(--iris-y, 50%)); }

@@ -3,6 +3,27 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const sections = [...document.querySelectorAll('main > section[id]')];
 const ids = new Set(sections.map((s) => s.id));
+/* Stati di Competenze raggiungibili da hash: appartengono alla sezione #skills. */
+const SKILL_STATES = new Set(['brand-design', 'personal-trainer']);
+const skillsSection = document.getElementById('skills');
+const html = document.documentElement;
+
+function skillsState() { return skillsSection ? skillsSection.dataset.state : 'overview'; }
+function hashFor(id) {
+  if (id === 'skills' && skillsState() !== 'overview') return `#${skillsState()}`;
+  return id === 'home' ? location.pathname + location.search : `#${id}`;
+}
+
+/* Cambia stato di Competenze con dissolvenza (View Transitions) e animazione ridotta se richiesto. */
+function setSkillsState(state) {
+  if (!skillsSection || skillsSection.dataset.state === state) return;
+  const apply = () => {
+    skillsSection.dataset.state = state;
+    skillsSection.querySelectorAll('.sk-view').forEach((v) => { v.inert = v.dataset.view !== state; });
+  };
+  if (document.startViewTransition && !reduced.matches) document.startViewTransition(apply);
+  else apply();
+}
 const menu = document.getElementById('menu');
 
 let jumping = false;
@@ -28,9 +49,10 @@ function focusHeading(section) {
   h.focus({ preventScroll: true });
 }
 
-function jump(section, push) {
+function jump(section, push, state) {
+  if (section.id === 'skills') setSkillsState(state || 'overview');
   section.scrollIntoView({ behavior: 'instant', block: 'start' });
-  if (push) history.pushState(null, '', `#${section.id}`);
+  if (push) history.pushState(null, '', state && state !== 'overview' ? `#${state}` : hashFor(section.id));
   setCurrent(section.id);
   focusHeading(section);
 }
@@ -43,9 +65,9 @@ function irisFrom(x, y) {
   root.setProperty('--iris-r', `${Math.ceil(r)}px`);
 }
 
-function go(section, event) {
+function go(section, event, state) {
   if (!document.startViewTransition || reduced.matches) {
-    jump(section, true);
+    jump(section, true, state);
     return;
   }
   const rect = event.target.closest('a, button')?.getBoundingClientRect();
@@ -54,17 +76,30 @@ function go(section, event) {
   const y = pointer ? event.clientY : rect ? rect.top + rect.height / 2 : innerHeight / 2;
   irisFrom(x, y);
   jumping = true;
-  const t = document.startViewTransition(() => jump(section, true));
-  t.finished.finally(() => { jumping = false; });
+  html.classList.add('vt-iris');
+  const t = document.startViewTransition(() => jump(section, true, state));
+  t.finished.finally(() => { jumping = false; html.classList.remove('vt-iris'); });
 }
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
   const id = link.getAttribute('href').slice(1);
-  if (!ids.has(id)) return;
+  const isState = SKILL_STATES.has(id);
+  if (!ids.has(id) && !isState) return;
   event.preventDefault();
   if (menu && menu.open) menu.close();
+  if (isState) {
+    /* Dentro Competenze: cambio di stato senza iride. */
+    if (current === 'skills') { setSkillsState(id); history.pushState(null, '', `#${id}`); focusHeading(skillsSection); }
+    else go(skillsSection, event, id);
+    return;
+  }
+  if (id === 'skills' && current === 'skills') {
+    setSkillsState('overview');
+    history.pushState(null, '', '#skills');
+    return;
+  }
   go(document.getElementById(id), event);
 });
 
@@ -83,17 +118,21 @@ const observer = new IntersectionObserver((entries) => {
     const id = entry.target.id;
     if (id === current) return;
     setCurrent(id);
-    const hash = id === 'home' ? location.pathname + location.search : `#${id}`;
-    history.replaceState(null, '', hash);
+    history.replaceState(null, '', hashFor(id));
   });
 }, { rootMargin: '-45% 0px -45% 0px' });
 sections.forEach((s) => observer.observe(s));
 
-window.addEventListener('popstate', () => {
+function route() {
   const id = location.hash.slice(1);
-  const target = ids.has(id) ? document.getElementById(id) : sections[0];
-  if (target) { target.scrollIntoView({ behavior: 'instant', block: 'start' }); setCurrent(target.id); }
-});
+  const isState = SKILL_STATES.has(id);
+  const target = isState ? skillsSection : ids.has(id) ? document.getElementById(id) : sections[0];
+  if (!target) return;
+  if (target.id === 'skills') setSkillsState(isState ? id : 'overview');
+  target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  setCurrent(target.id);
+}
+window.addEventListener('popstate', route);
 
-const initial = ids.has(location.hash.slice(1)) ? location.hash.slice(1) : sections[0].id;
-setCurrent(initial);
+if (skillsSection) skillsSection.querySelectorAll('.sk-view').forEach((v) => { v.inert = v.dataset.view !== 'overview'; });
+if (location.hash.length > 1) route(); else setCurrent(sections[0].id);
