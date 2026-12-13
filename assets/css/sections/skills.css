@@ -227,24 +227,26 @@
   .sk-right--trainer p { margin-top: calc(var(--s) * 24); text-transform: none; font-size: max(15px, calc(var(--s) * 36)); line-height: 1.5; }
 }
 
-/* Ritorno alla panoramica dagli stati di dettaglio */
+/* Ritorno alla panoramica dagli stati di dettaglio: piccolo, discreto, con area di tocco ampia. */
 .sk-back {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 1em;
-  margin-top: calc(var(--s) * 22);
-  padding: calc(var(--s) * 8) 0;
+  gap: 0.8em;
+  margin-top: calc(var(--s) * 20);
+  padding: 8px 0;
   color: var(--c-orange);
-  font-size: max(13px, calc(var(--s) * 19));
+  font-size: max(11px, calc(var(--s) * 14));
   font-weight: 400;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: color 0.4s ease, gap 0.4s var(--ease-out);
+  transition: color 0.4s ease;
 }
-@media (pointer: coarse) { .sk-back { min-height: 44px; } }
-.sk-back svg { width: 2em; height: auto; flex: none; }
-.sk-back:hover, .sk-back:focus-visible { color: var(--c-ivory); gap: 1.5em; }
+.sk-back::after { content: ""; position: absolute; inset: -6px -10px; }
+.sk-back svg { width: 1.3em; height: auto; flex: none; }
+.sk-back:hover, .sk-back:focus-visible { color: var(--c-ivory); }
+@media (pointer: coarse) { .sk-back::after { inset: -14px -16px; } }
 @media (orientation: portrait), (max-width: 699px) {
-  .sk-back { margin-top: calc(var(--s) * 40); font-size: max(13px, calc(var(--s) * 22)); }
+  .sk-back { margin-top: calc(var(--s) * 36); font-size: max(11px, calc(var(--s) * 20)); }
 }
