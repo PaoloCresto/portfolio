@@ -7,6 +7,12 @@
   --c-brown: #562000;
   --c-white: #feffff;
 
+  /* Stile "Brace silenziosa": fondo scuro caldo, avorio, arancio come solo accento. */
+  --c-ink: #0a0504;
+  --c-ivory: #f3e9e1;
+  --c-mute: #a89a92;
+  --hair: rgb(243 233 225 / 0.18);
+
   /* Unità di scena: 1 unità = 1 px del viewBox del layout (desktop 1440x810). */
   --u: min(100vw / 1440, 100dvh / 810);
 
@@ -14,7 +20,7 @@
   --s: calc(var(--u) * 0.75);
 
   /* Spessore delle linee della Home: costante, mai scalato. */
-  --line-w: 6px;
+  --line-w: 2px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }

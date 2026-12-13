@@ -1,19 +1,23 @@
-/* Pillola: bottone bianco a capsula con testo arancio Bold. */
+/* Pillola: capsula in vetro scuro, bordo di 1 px, testo avorio spaziato. */
 .pill {
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  background: var(--c-white);
-  color: var(--c-orange);
-  font-weight: 700;
+  background: rgb(10 5 4 / 0.38);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(243 233 225 / 0.55);
+  color: var(--c-ivory);
+  font-weight: 300;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
   border-radius: 999px;
-  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 18) rgb(0 0 0 / 0.22);
+  transition: border-color 0.4s ease, color 0.4s ease, background-color 0.4s ease;
 }
+.pill:hover, .pill:focus-visible { border-color: var(--c-orange); color: var(--c-orange); background: rgb(239 91 1 / 0.08); }
 
 /* Pagina 404 */
 .error-page {
@@ -39,8 +43,8 @@
   top: calc(var(--s) * var(--ny));
   display: grid;
   grid-template-columns: repeat(7, calc(var(--s) * var(--np)));
-  height: calc(var(--s) * (var(--nr-y) + var(--nr-h)));
-  color: var(--nav-color, var(--c-white));
+  height: calc(var(--s) * (var(--nr-y) + 12));
+  color: var(--nav-color, var(--c-mute));
   z-index: 5;
 }
 .site-nav a {
@@ -50,7 +54,10 @@
   align-items: flex-start;
   color: inherit;
   text-decoration: none;
+  transition: color 0.4s ease;
 }
+.site-nav a:hover { color: var(--c-ivory); }
+.site-nav a[aria-current="page"] { color: var(--c-orange); }
 .site-nav .ic { height: calc(var(--s) * var(--nh)); width: auto; }
 .site-nav a::after {
   content: "";
@@ -58,8 +65,8 @@
   top: calc(var(--s) * var(--nr-y));
   left: 0;
   right: 0;
-  height: calc(var(--s) * var(--nr-h));
-  background: currentColor;
+  height: max(1px, calc(var(--s) * var(--nr-h)));
+  background: var(--hair-strong, rgb(243 233 225 / 0.35));
 }
 .site-nav a:first-child::after { left: calc(var(--s) * (var(--np) - var(--nh)) / 2); }
 .site-nav a:last-child::after { right: calc(var(--s) * (var(--np) - var(--nh)) / 2); }
@@ -72,6 +79,7 @@
   top: calc(var(--s) * (var(--nr-y) + var(--nr-h) / 2 - var(--nd) / 2));
   border-radius: 50%;
   transform: translateX(-50%);
+  background: var(--c-orange);
 }
 
 /* Pulsante MENU (solo mobile): icona della sezione + etichetta sotto. */
@@ -87,9 +95,9 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--menu-color, var(--c-white));
-  font: 700 max(12px, calc(var(--s) * 24))/1 'Poppins', sans-serif;
-  letter-spacing: 0.04em;
+  color: var(--menu-color, var(--c-mute));
+  font: 300 max(12px, calc(var(--s) * 22))/1 'Poppins', sans-serif;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -104,10 +112,10 @@
   margin: 0;
   padding: 0;
   border: 0;
-  color: var(--c-white);
-  background: linear-gradient(90deg, #97021c 0%, #6d150a 66%, #581f01 100%);
+  color: var(--c-ivory);
+  background: radial-gradient(circle at 80% 100%, rgb(239 91 1 / 0.22), transparent 60%), radial-gradient(circle at 0% 0%, rgb(149 3 27 / 0.28), transparent 55%), var(--c-ink);
 }
-.menu::backdrop { background: #581f01; }
+.menu::backdrop { background: var(--c-ink); }
 .menu[open] { display: grid; place-items: center; }
 .menu-inner {
   width: min(100%, calc(var(--s) * 1080));
@@ -117,8 +125,10 @@
   gap: calc(var(--s) * 70);
 }
 .menu-title {
-  font-weight: 900;
-  font-size: calc(var(--s) * 137);
+  font-weight: 200;
+  font-size: calc(var(--s) * 110);
+  letter-spacing: 0.12em;
+  margin-right: -0.12em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -126,8 +136,10 @@
 .menu-list a {
   display: block;
   padding: calc(var(--s) * 10) calc(var(--s) * 20);
-  color: var(--c-white);
-  font-size: max(16px, calc(var(--s) * 58));
+  color: var(--c-ivory);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  font-size: max(15px, calc(var(--s) * 44));
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
@@ -135,7 +147,7 @@
 }
 .menu-list a::before { content: "- "; }
 .menu-list a::after { content: " -"; }
-.menu-list a[aria-current="page"] { color: var(--c-orange); font-weight: 700; }
+.menu-list a[aria-current="page"] { color: var(--c-orange); font-weight: 400; }
 .menu-close {
   width: calc(var(--s) * 87);
   height: calc(var(--s) * 87);
@@ -144,7 +156,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--c-white);
+  color: var(--c-ivory);
   cursor: pointer;
 }
 .menu-close svg { width: 100%; height: 100%; }

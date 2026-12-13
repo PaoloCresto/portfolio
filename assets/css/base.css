@@ -1,3 +1,5 @@
+@font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-ExtraLight.woff2') format('woff2'); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
@@ -15,9 +17,9 @@ html {
 body {
   margin: 0;
   font-family: 'Poppins', system-ui, sans-serif;
-  font-weight: 400;
-  color: var(--c-white);
-  background: #070200;
+  font-weight: 300;
+  color: var(--c-ivory);
+  background: var(--c-ink);
   overflow-x: clip;
 }
 
