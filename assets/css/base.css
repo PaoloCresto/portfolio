@@ -52,6 +52,12 @@ img, svg { display: block; }
   overflow: clip;
 }
 
+/* Mobile e tablet: scorrimento libero, senza ancoraggio alle sezioni. */
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
+  html { scroll-snap-type: none; }
+  .section { scroll-snap-align: none; }
+}
+
 /* Sfondo a immagine: copre la sezione, sta dietro al contenuto. */
 .section-bg {
   position: absolute;
