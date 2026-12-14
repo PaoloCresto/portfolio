@@ -189,3 +189,14 @@ html.rv-on .rv {
   html.rv-on .rv:not(.rv-in) { opacity: 1; translate: none; }
   html.rv-on .rv { transition: none; }
 }
+
+/* Selettore lingua: due link IT / EN. */
+.lang { display: inline-flex; gap: 0.4em; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; }
+.lang a { color: var(--c-mute); text-decoration: none; padding: 0.4em 0.5em; transition: color .3s; }
+.lang a:hover, .lang a:focus-visible { color: var(--c-ivory); }
+.lang a[aria-current] { color: var(--c-orange); pointer-events: none; }
+.home-stage > .lang { position: absolute; right: calc(var(--u) * 72); bottom: calc(var(--u) * 28); z-index: 3; font-size: max(11px, calc(var(--u) * 15)); }
+.menu .lang { justify-content: center; margin-top: 2em; font-size: 14px; }
+@media (orientation: portrait), (max-width: 699px) {
+  .home-stage > .lang { right: calc(var(--u) * 50); bottom: calc(var(--u) * 150); font-size: max(11px, calc(var(--u) * 21)); }
+}

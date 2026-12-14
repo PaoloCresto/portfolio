@@ -11,7 +11,8 @@ if (section) {
   let current = 'all';
   let last = 0;
 
-  const label = (n) => `${n} ${n === 1 ? 'progetto' : 'progetti'}`;
+  const en = document.documentElement.lang === 'en';
+  const label = (n) => (en ? `${n} ${n === 1 ? 'project' : 'projects'}` : `${n} ${n === 1 ? 'progetto' : 'progetti'}`);
   const visible = () => items.filter((li) => !li.hidden);
 
   function applyFilter(key) {
