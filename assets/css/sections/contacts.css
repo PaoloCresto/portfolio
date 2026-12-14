@@ -28,7 +28,7 @@ a.ct-row:hover, a.ct-row:focus-visible { color: var(--c-orange); }
 .ct-qr-card:hover, .ct-qr-card:focus-visible { transform: translateY(calc(var(--s) * -6)); }
 .ct-qr-card img { display: block; width: 100%; height: auto; border-radius: calc(var(--s) * 8); }
 
-@media (orientation: portrait), (max-width: 699px) {
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
   .section--contacts { place-items: stretch center; }
   .ct-stage { width: calc(var(--s) * 1080); height: auto; min-height: 100%; justify-content: flex-start; display: flex; flex-direction: column; overflow: visible; background: var(--c-ink); }
   .ct-bg { left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: calc(var(--s) * 700); border-left: 0; border-top: 1px solid var(--hair); }

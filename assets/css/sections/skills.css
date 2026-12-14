@@ -156,7 +156,7 @@
 .sk-right--trainer p { margin: calc(var(--s) * 50) 0 0; font-weight: 200; font-size: max(15px, calc(var(--s) * 40)); line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; }
 
 /* Mobile: la scena cresce in altezza, i testi mantengono il minimo di 14px. */
-@media (orientation: portrait), (max-width: 699px) {
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
   .section--skills { place-items: start center; }
   .skills-stage {
     width: calc(var(--s) * 1080);
@@ -247,6 +247,6 @@
 .sk-back svg { width: 1.3em; height: auto; flex: none; }
 .sk-back:hover, .sk-back:focus-visible { color: var(--c-ivory); }
 @media (pointer: coarse) { .sk-back::after { inset: -14px -16px; } }
-@media (orientation: portrait), (max-width: 699px) {
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
   .sk-back { margin-top: calc(var(--s) * 36); font-size: max(11px, calc(var(--s) * 20)); }
 }

@@ -120,7 +120,7 @@
 }
 
 /* Mobile: la scena cresce in altezza, il testo mantiene il minimo di 14px. */
-@media (orientation: portrait), (max-width: 699px) {
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
   .section--about { place-items: start center; }
   .about-bg { display: block; }
   .about-bg img { filter: brightness(0.5) saturate(0.9); }

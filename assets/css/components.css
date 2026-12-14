@@ -161,7 +161,7 @@
 }
 .menu-close svg { width: 100%; height: 100%; }
 
-@media (orientation: portrait), (max-width: 699px) {
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
   .site-nav:not(.site-nav--bar) { display: none; }
   .menu-btn { display: flex; }
 }
