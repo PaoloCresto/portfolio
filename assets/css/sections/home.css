@@ -134,10 +134,6 @@
    padding: 20px;
 }
 
-.home-triangle-logo {
-  padding: 40px;
-}
-
 .home-triangle-label {
   padding-right: calc(var(--u) * 14);
   font-weight: 400;
@@ -152,7 +148,7 @@
   width: 50%;
   height: auto;
   left: 21%;
-  top: 27%;
+  top: 25%;
   opacity: 0;
   pointer-events: none;
 }
