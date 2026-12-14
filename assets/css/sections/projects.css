@@ -91,3 +91,10 @@
   .pj-actions { flex-wrap: wrap; }
   .pj-step button { min-width: 44px; }
 }
+
+/* Senza filtri (meno di 6 progetti veri): la galleria sale e non si mostrano le categorie. */
+.pj-nofilters .pj-scroller { top: calc(var(--s) * 290); height: calc(var(--s) * 660); }
+.pj-nofilters .pj-bar { top: calc(var(--s) * 990); }
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
+  .pj-nofilters .pj-scroller { top: auto; height: auto; }
+}

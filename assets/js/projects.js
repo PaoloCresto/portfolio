@@ -6,7 +6,7 @@ if (section) {
   const items = [...section.querySelectorAll('.pj-item')];
   const filters = [...section.querySelectorAll('.pj-filter')];
   const details = [...section.querySelectorAll('.pj-detail')];
-  const count = section.querySelector('.pj-count');
+  const count = section.querySelector('.pj-count') || { textContent: '' };
   const bar = section.querySelector('.pj-bar i');
   let current = 'all';
   let last = 0;
@@ -85,7 +85,7 @@ if (section) {
       if (n) section.querySelector(`#pj-h-${n}`)?.focus({ preventScroll: true });
       else {
         const card = section.querySelector(`[data-open="${last}"]`);
-        (card && !card.closest('li').hidden ? card : filters[0]).focus({ preventScroll: true });
+        (card && !card.closest('li').hidden ? card : filters[0] || card)?.focus({ preventScroll: true });
         card?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
       }
     });
