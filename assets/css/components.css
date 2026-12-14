@@ -178,3 +178,14 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Comparsa allo scroll: attiva solo se main reveal.js ha messo html.rv-on (senza JS tutto resta visibile). */
+html.rv-on .rv:not(.rv-in) { opacity: 0; translate: 0 calc(var(--s, 1px) * 36); }
+html.rv-on .rv {
+  transition: opacity 0.95s var(--ease-out), translate 0.95s var(--ease-out);
+  transition-delay: var(--rv-d, 0ms);
+}
+@media (prefers-reduced-motion: reduce), print {
+  html.rv-on .rv:not(.rv-in) { opacity: 1; translate: none; }
+  html.rv-on .rv { transition: none; }
+}
