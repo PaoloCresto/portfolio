@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /templates/
-Disallow: /design/
+Allow: /
+
 Sitemap: https://paolocresto.github.io/portfolio/sitemap.xml
