@@ -31,13 +31,13 @@ a.ct-row:hover, a.ct-row:focus-visible { color: var(--c-orange); }
 @media (orientation: portrait), (max-width: 699px) {
   .section--contacts { place-items: stretch center; }
   .ct-stage { width: calc(var(--s) * 1080); height: auto; min-height: 100%; justify-content: flex-start; display: flex; flex-direction: column; overflow: visible; background: var(--c-ink); }
-  .ct-bg { left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: calc(var(--s) * 790); border-left: 0; border-top: 1px solid var(--hair); }
+  .ct-bg { left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: calc(var(--s) * 700); border-left: 0; border-top: 1px solid var(--hair); }
   .ct-panel { position: relative; width: 100%; height: auto; padding: calc(var(--s) * 120) calc(var(--s) * 100) calc(var(--s) * 50) calc(var(--s) * 108); }
   .ct-title { position: static; margin: 0 0 calc(var(--s) * 70); font-size: calc(var(--s) * 84); }
   .ct-list { position: static; width: auto; }
   .ct-row { gap: calc(var(--s) * 36); padding: calc(var(--s) * 40) 0; font-size: max(14px, calc(var(--s) * 32)); }
   .ct-row .ic { height: calc(var(--s) * 52); width: calc(var(--s) * 64); }
   .site-nav--bar { position: relative; left: auto; top: auto; order: 2; margin: calc(var(--s) * 30) 0 0 calc(var(--s) * 108); --np: 122; --nh: 60; --nr-y: 80; }
-  .ct-qr { position: relative; left: auto; top: auto; width: auto; flex-direction: row; justify-content: center; gap: calc(var(--s) * 40); order: 3; margin: calc(var(--s) * 110) calc(var(--s) * 100) calc(var(--s) * 130); }
+  .ct-qr { position: relative; left: auto; top: auto; width: auto; flex-direction: row; justify-content: center; gap: calc(var(--s) * 40); order: 3; margin: auto calc(var(--s) * 100) calc(var(--s) * 150); padding-top: calc(var(--s) * 110); position: relative; z-index: 1; }
   .ct-qr-card { flex: 1; max-width: calc(var(--s) * 400); padding: calc(var(--s) * 18); }
 }
