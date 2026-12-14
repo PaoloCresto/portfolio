@@ -144,9 +144,9 @@
 }
 .home-triangle-logo {
   position: absolute;
-  width: 45%;
+  width: 40%;
   height: auto;
-  left: 25%;
+  left: 22%;
   top: 22%;
   opacity: 0;
   pointer-events: none;
