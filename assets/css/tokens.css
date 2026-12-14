@@ -31,3 +31,15 @@
     --u: min(100vw / 810, 100dvh / 1440);
   }
 }
+
+/* Sbordo: di quanto un fondo del palco deve uscire per arrivare ai bordi della finestra (valori <= 0). */
+.section:not(.section--home) {
+  --bx: min(0px, calc((var(--s) * 1920 - 100vw) / 2));
+  --by: min(0px, calc((var(--s) * 1080 - 100dvh) / 2));
+}
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
+  .section:not(.section--home) {
+    --bx: min(0px, calc((var(--s) * 1080 - 100vw) / 2));
+    --by: 0px;
+  }
+}

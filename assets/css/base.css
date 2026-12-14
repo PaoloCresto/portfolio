@@ -64,3 +64,16 @@ img, svg { display: block; }
   object-fit: cover;
   object-position: center;
 }
+
+/* Tra una sezione e l'altra non resta una riga netta: uscendo (o entrando) dalla finestra la sezione si sfoca. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section {
+      animation: sec-in linear both, sec-out linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 45%, exit 55% exit 100%;
+    }
+  }
+}
+@keyframes sec-in { from { filter: blur(14px); opacity: 0.4; } to { filter: blur(0); opacity: 1; } }
+@keyframes sec-out { from { filter: blur(0); opacity: 1; } to { filter: blur(14px); opacity: 0.4; } }

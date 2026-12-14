@@ -12,6 +12,13 @@
   position: relative;
   width: calc(var(--s) * 1920);
   height: calc(var(--s) * 1080);
+  isolation: isolate;
+}
+.about-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--by) var(--bx);
   background:
     radial-gradient(circle calc(var(--s) * 760) at 78% 62%, rgb(239 91 1 / 0.26), transparent 70%),
     radial-gradient(circle calc(var(--s) * 600) at 4% 104%, rgb(149 3 27 / 0.32), transparent 70%),
@@ -24,7 +31,15 @@
   top: 0;
   width: 50%;
   height: 100%;
-  border-right: 1px solid var(--hair);
+}
+.about-panel::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: var(--by);
+  bottom: var(--by);
+  width: 1px;
+  background: var(--hair);
 }
 
 .about-title {
@@ -130,15 +145,22 @@
     min-height: calc(var(--s) * 1920);
     display: flex;
     flex-direction: column;
-    background: none;
   }
+  .about-stage::before { display: none; }
   .about-panel {
     position: relative;
     width: 100%;
     height: auto;
     min-height: calc(var(--s) * 1093);
     padding: calc(var(--s) * 120) calc(var(--s) * 100) calc(var(--s) * 70) calc(var(--s) * 108);
-    border-right: 0;
+    isolation: isolate;
+  }
+  .about-panel::after { display: none; }
+  .about-panel::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 var(--bx);
     border-bottom: 1px solid var(--hair);
     background: radial-gradient(circle calc(var(--s) * 700) at 100% 100%, rgb(149 3 27 / 0.35), transparent 70%), var(--c-ink);
   }
