@@ -69,7 +69,7 @@
 @media (prefers-reduced-motion: reduce) { .pj-item, .pj-card { transition: none; } }
 
 /* Mobile: colonna, la sezione cresce in altezza */
-@media (orientation: portrait), (max-width: 699px) {
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
   .section--projects { place-items: start center; }
   .pj-stage { width: calc(var(--s) * 1080); height: auto; min-height: calc(var(--s) * 1920); padding: calc(var(--s) * 270) calc(var(--s) * 80) calc(var(--s) * 120); }
   .pj-title, .pj-filters, .pj-scroller, .pj-bar, .pj-detail-view { position: static; }

@@ -105,7 +105,7 @@ html.vt-xp::view-transition-group(xp3) {
   border-radius: 50%; overflow: hidden; animation-duration: 800ms; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 /* Mobile */
-@media (orientation: portrait), (max-width: 699px) {
+@media (max-aspect-ratio: 23/20), (max-width: 1099px) {
   .section--experiences { place-items: start center; }
   .xp-stage {
     width: calc(var(--s) * 1080);
