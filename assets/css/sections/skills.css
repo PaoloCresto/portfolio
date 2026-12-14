@@ -124,24 +124,23 @@
 .sk-level--ps { top: calc(var(--s) * 190); }
 .sk-level--id { top: calc(var(--s) * 326); }
 .sk-level--code { top: calc(var(--s) * 461); }
-.sk-tool { position: absolute; left: calc(var(--s) * 58); top: 0; width: calc(var(--s) * 100); height: calc(var(--s) * 100); color: var(--c-orange); }
-.sk-tool .ic { width: 100%; height: 100%; }
+.sk-tool { position: absolute; left: calc(var(--s) * 58); right: 0; top: calc(var(--s) * 4); font-weight: 300; font-size: max(14px, calc(var(--s) * 26)); letter-spacing: 0.16em; line-height: 1.2; text-transform: uppercase; color: var(--c-ivory); }
 .sk-num, .sk-max {
   position: absolute;
-  top: 50%;
+  top: calc(var(--s) * 74);
   transform: translateY(-50%);
   font-weight: 300;
   font-size: max(14px, calc(var(--s) * 28));
   letter-spacing: 0.08em;
   line-height: 1;
 }
-.sk-num { left: calc(var(--s) * 210); color: var(--c-orange); }
+.sk-num { left: calc(var(--s) * 58); color: var(--c-orange); }
 .sk-max { left: calc(var(--s) * 759); color: var(--c-mute); }
 .sk-bar {
   position: absolute;
-  left: calc(var(--s) * 314);
-  top: 50%;
-  width: calc(var(--s) * 392);
+  left: calc(var(--s) * 150);
+  top: calc(var(--s) * 74);
+  width: calc(var(--s) * 556);
   height: 2px;
   transform: translateY(-50%);
   background: rgb(243 233 225 / 0.2);
@@ -211,9 +210,9 @@
   .sk-view--brand .sk-sub { margin-top: calc(var(--s) * 36) !important; font-size: max(13px, calc(var(--s) * 24)); }
   .sk-view--brand .sk-body { margin-top: calc(var(--s) * 30) !important; font-size: max(14px, calc(var(--s) * 26)); }
   .sk-right--levels { margin-top: calc(var(--s) * 70); padding-top: calc(var(--s) * 60); border-top: 1px solid var(--hair); }
-  .sk-levels { display: grid; grid-template-columns: repeat(4, 1fr); margin-inline: calc(var(--s) * -40); }
-  .sk-level { position: static; height: auto; display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 46); }
-  .sk-tool { position: static; width: calc(var(--s) * 100); height: calc(var(--s) * 100); }
+  .sk-levels { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--s) * 70) calc(var(--s) * 40); }
+  .sk-level { position: static; height: auto; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: calc(var(--s) * 36); text-align: center; }
+  .sk-tool { position: static; font-size: max(13px, calc(var(--s) * 26)); letter-spacing: 0.1em; line-height: 1.35; }
   .sk-num, .sk-max, .sk-bar { display: none; }
   .sk-ring {
     display: grid;
