@@ -131,11 +131,6 @@
 .home-triangle-logo {
   position: relative;
   transition: opacity 0.3s ease;
-   padding: 20px;
-}
-
-.home-triangle-logo {
-  padding: 40px;
 }
 
 .home-triangle-label {
@@ -149,10 +144,10 @@
 }
 .home-triangle-logo {
   position: absolute;
-  width: 50%;
+  width: 42%;
   height: auto;
-  left: 21%;
-  top: 27%;
+  left: 19%;
+  top: 31%;
   opacity: 0;
   pointer-events: none;
 }
