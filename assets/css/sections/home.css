@@ -190,3 +190,25 @@
   }
   .home-triangle-label { font-size: max(11px, calc(var(--u) * 23)); }
 }
+
+/* Invito in basso al centro */
+.home-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * 36);
+  z-index: 2;
+  width: calc(var(--u) * 900);
+  max-width: 92%;
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  font-weight: 300;
+  font-size: max(11px, calc(var(--u) * 16));
+  letter-spacing: 0.24em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--c-mute);
+}
+@media (orientation: portrait), (max-width: 699px) {
+  .home-hint { bottom: calc(var(--u) * 48); width: calc(var(--u) * 640); font-size: max(11px, calc(var(--u) * 22)); letter-spacing: 0.2em; }
+}
