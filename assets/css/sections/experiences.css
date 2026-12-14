@@ -46,9 +46,7 @@
   padding: calc(var(--s) * var(--d) * 0.14);
   border: 1px solid var(--hair);
   border-radius: 50%;
-  background: rgb(10 5 4 / 0.55);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgb(14 7 5 / 0.82);
   color: var(--c-ivory);
   font: inherit;
   text-align: center;
@@ -57,9 +55,9 @@
   transition: border-color 0.5s ease, background-color 0.5s ease, opacity 0.5s ease;
 }
 .xp-bubble:hover, .xp-bubble:focus-visible { border-color: var(--c-orange); background: rgb(239 91 1 / 0.10); }
-.xp-bubble--1 { --cx: 432; --cy: 432; --d: 650; }
-.xp-bubble--2 { --cx: 1064; --cy: 560; --d: 448; }
-.xp-bubble--3 { --cx: 1627; --cy: 736; --d: 480; }
+.xp-bubble--1 { --cx: 400; --cy: 440; --d: 480; }
+.xp-bubble--2 { --cx: 960; --cy: 560; --d: 460; }
+.xp-bubble--3 { --cx: 1500; --cy: 700; --d: 470; }
 
 .xp-n { font-weight: 300; font-size: max(12px, 5.2cqw); letter-spacing: 0.3em; color: var(--c-orange); margin-right: -0.3em; }
 .xp-meta { display: flex; flex-direction: column; align-items: center; gap: 4.5cqh; }
@@ -86,9 +84,7 @@
   padding: calc(var(--s) * 70) calc(var(--s) * 90);
   border: 1px solid var(--hair);
   border-radius: calc(var(--s) * 10);
-  background: rgb(10 5 4 / 0.6);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgb(14 7 5 / 0.88);
   pointer-events: auto;
 }
 .section--experiences[data-sel="1"] [data-panel="1"],
@@ -105,7 +101,8 @@ html.vt-xp .xp-bubble--2 { view-transition-name: xp2; }
 html.vt-xp .xp-bubble--3 { view-transition-name: xp3; }
 html.vt-xp::view-transition-group(xp1),
 html.vt-xp::view-transition-group(xp2),
-html.vt-xp::view-transition-group(xp3) { animation-duration: 800ms; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+html.vt-xp::view-transition-group(xp3) {
+  border-radius: 50%; overflow: hidden; animation-duration: 800ms; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 /* Mobile */
 @media (orientation: portrait), (max-width: 699px) {
@@ -127,9 +124,9 @@ html.vt-xp::view-transition-group(xp3) { animation-duration: 800ms; animation-ti
     padding: calc(var(--s) * var(--w) * 0.12);
     gap: calc(var(--s) * var(--w) * 0.04);
   }
-  .xp-bubble--1 { --w: 680; }
+  .xp-bubble--1 { --w: 620; }
   .xp-bubble--2 { --w: 600; align-self: flex-end; }
-  .xp-bubble--3 { --w: 640; margin-left: calc(var(--s) * 60); }
+  .xp-bubble--3 { --w: 610; margin-left: calc(var(--s) * 60); }
   .section--experiences:not([data-sel="0"]) .xp-bubbles { flex-direction: row; justify-content: space-between; }
   .section--experiences:not([data-sel="0"]) .xp-bubble { --w: 250; width: calc(var(--s) * 250); margin: 0; align-self: auto; padding: 0; }
   .section--experiences:not([data-sel="0"]) .xp-n { font-size: calc(var(--s) * 34); }
