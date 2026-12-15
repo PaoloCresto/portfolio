@@ -52,7 +52,11 @@ function focusHeading(section) {
   h.focus({ preventScroll: true });
 }
 
+/* Avvisa home-intro.js che si sta per navigare: se la meta è la Home, torna nel flusso della pagina. */
+const beforeNav = (section) => document.dispatchEvent(new CustomEvent('beforenav', { detail: section.id }));
+
 function jump(section, push, state) {
+  beforeNav(section);
   if (section.id === 'skills') setSkillsState(state || 'overview');
   section.scrollIntoView({ behavior: 'instant', block: 'start' });
   if (push) history.pushState(null, '', state && state !== 'overview' ? `#${state}` : hashFor(section.id));
@@ -68,6 +72,7 @@ const mainEl = document.getElementById('main');
 let busy = false;
 
 function go(section, event, state) {
+  beforeNav(section);
   const target = Math.round(section.getBoundingClientRect().top + scrollY);
   const dist = target - scrollY;
   if (reduced.matches || busy || !mainEl || !mainEl.animate || Math.abs(dist) < 2) {
@@ -177,6 +182,7 @@ function route() {
   const target = isState ? skillsSection : ids.has(id) ? document.getElementById(id) : sections[0];
   if (!target) return;
   if (target.id === 'skills') setSkillsState(isState ? id : 'overview');
+  beforeNav(target);
   target.scrollIntoView({ behavior: 'instant', block: 'start' });
   setCurrent(target.id);
 }

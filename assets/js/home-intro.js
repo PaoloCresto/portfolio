@@ -53,8 +53,6 @@ export const INTRO = {
     wheelGapMs: 120, //       pausa oltre cui un evento rotella è un gesto nuovo
     guardMs: 400, //          dopo una sequenza si ignora l'inerzia per questo tempo
     topTolerance: 4, //       px di tolleranza per "inizio della Home" e "inizio di Chi sono"
-    streamGapMs: 150, //      l'inerzia dura finché gli eventi di scroll arrivano con pause più brevi di così
-    keyScrollMs: 1000, //     idem dopo un tasto di scorrimento
   },
 };
 
@@ -114,7 +112,7 @@ export function initHomeIntro(nav) {
   let run = null; //            sequenza in corso
   let guardUntil = 0; //        prima di questo istante nessun nuovo avvio
   let swallow = false; //       inerzia della rotella da assorbire dopo una sequenza
-  let wallArmed = false; //     il muro a inizio "Chi sono" è attivo (si è sotto quel punto)
+  let homeHidden = false; //    la Home è fuori dal flusso: "Chi sono" è la prima cosa della pagina
 
   const aboutTop = () => Math.round(about.getBoundingClientRect().top + scrollY);
   const atHomeTop = () => nav.current === 'home' && scrollY < C.topTolerance;
@@ -280,18 +278,45 @@ export function initHomeIntro(nav) {
     L.scale = s;
   }
 
+  /* ---------- Home dentro e fuori dal flusso ----------
+     Da "Chi sono" in giù la Home non fa parte della pagina (display: none): sopra "Chi sono" non c'è più
+     nulla da attraversare, e il telefono si ferma lì da solo, inerzia del dito compresa. Un muro fatto in
+     JavaScript non basta: su iPhone scrollTo non ferma l'inerzia. Si toglie e si rimette quando la Home è
+     fuori schermo o dietro la copertura, e la posizione si riallinea con valori assoluti. */
+  function hideHome() {
+    if (homeHidden) return;
+    const off = scrollY - aboutTop();
+    scene.section.style.display = 'none';
+    homeHidden = true;
+    scrollTo({ top: Math.max(0, off), behavior: 'instant' });
+  }
+  function showHome() {
+    if (!homeHidden) return;
+    const off = scrollY - aboutTop();
+    scene.section.style.display = '';
+    homeHidden = false;
+    scene.measure();
+    scrollTo({ top: aboutTop() + off, behavior: 'instant' });
+    scene.render();
+  }
+  function syncHome() {
+    if (homeHidden || run || nav.isBusy() || nav.current === 'home') return;
+    if (scrollY >= aboutTop() - 1) hideHome();
+  }
+
   /* ---------- Salto invisibile ----------
      pushState prima dello scroll: così la voce che si lascia conserva la sua posizione e Indietro/Avanti
-     non riportano il browser in un punto sbagliato. Il muro non deve reagire a questo salto. */
+     non riportano il browser in un punto sbagliato. */
   function doJump(dir) {
-    wallArmed = false;
     if (dir === 'forward') {
       history.pushState(null, '', '#about');
+      hideHome();
       scrollTo({ top: aboutTop(), behavior: 'instant' });
       nav.setCurrent('about');
       nav.focusHeading(about);
     } else {
       history.pushState(null, '', nav.hashFor('home'));
+      showHome();
       scrollTo({ top: 0, behavior: 'instant' });
       nav.setCurrent('home');
     }
@@ -479,6 +504,7 @@ export function initHomeIntro(nav) {
       r.total = INTRO.forward.total;
       r.frame = forwardFrame;
     } else {
+      showHome();
       prepareBack(r);
       r.total = INTRO.back.total;
       r.frame = backFrame;
@@ -546,17 +572,6 @@ export function initHomeIntro(nav) {
     return 0;
   };
 
-  let lastKeyT = -1e9;
-  let lastWheelT = -1e9;
-  let touchActive = false;
-  let scrollStream = false; //   lo scroll in corso nasce da un gesto (dito, rotella, tasto), inerzia compresa
-  let lastScrollT = -1e9;
-  let pinning = false;
-  const coarseMq = matchMedia('(pointer: coarse)');
-  const inputLive = (now) => touchActive
-    || now - lastWheelT < 250
-    || now - lastKeyT < C.keyScrollMs;
-
   /* Rotella: un gesto nuovo dopo una pausa o quando la spinta cresce; l'inerzia non conta. */
   const wheel = { lastT: -1e9, lastAbs: 0, dir: 0, acc: 0, consumed: false };
   addEventListener('wheel', (e) => {
@@ -573,7 +588,6 @@ export function initHomeIntro(nav) {
     if ((gap || growing) && now >= guardUntil) { wheel.consumed = false; swallow = false; }
     wheel.lastT = now; wheel.lastAbs = abs; wheel.dir = dir;
     wheel.acc += dy;
-    lastWheelT = now;
 
     if (run) { e.preventDefault(); return; }
     if (swallow) { e.preventDefault(); return; }
@@ -588,21 +602,11 @@ export function initHomeIntro(nav) {
       if (ready()) { wheel.consumed = true; start('back'); }
       return;
     }
-    /* Muro: scorrendo verso l'alto dentro "Chi sono" ci si ferma al suo inizio. */
-    if (dir < 0 && nav.current !== 'home' && !nav.isBusy()) {
-      const top = aboutTop();
-      if (scrollY > top + C.topTolerance && scrollY + dy < top) {
-        e.preventDefault();
-        scrollTo({ top, behavior: 'instant' });
-        wheel.consumed = true;
-      }
-    }
   }, { passive: false });
 
   /* Touch */
   const touch = { x0: 0, y0: 0, fired: false, from: '' };
   addEventListener('touchstart', (e) => {
-    touchActive = true;
     if (e.touches.length !== 1) { touch.fired = true; return; }
     touch.x0 = e.touches[0].clientX;
     touch.y0 = e.touches[0].clientY;
@@ -624,9 +628,6 @@ export function initHomeIntro(nav) {
       if (touch.from === 'about' && !touch.fired && vertical && -dy >= C.touchThreshold && canStart()) { touch.fired = true; start('back'); }
     }
   }, { passive: false });
-  const touchEnd = (e) => { if (!e.touches.length) touchActive = false; };
-  addEventListener('touchend', touchEnd, { passive: true });
-  addEventListener('touchcancel', touchEnd, { passive: true });
 
   /* Tastiera */
   addEventListener('keydown', (e) => {
@@ -640,7 +641,6 @@ export function initHomeIntro(nav) {
     const d = keyDir(e);
     if (!d) return;
     if (e.key === ' ' && document.activeElement && document.activeElement.closest('button, summary')) return;
-    const now = performance.now();
     if (d > 0 && atHomeTop() && !nav.isBusy()) {
       e.preventDefault();
       if (!e.repeat) start('forward');
@@ -651,7 +651,6 @@ export function initHomeIntro(nav) {
       if (!e.repeat) start('back');
       return;
     }
-    if (d < 0) lastKeyT = now;
   });
 
   /* Click sul triangolo: solo click primario senza modificatori, solo con la Home a riposo. */
@@ -676,10 +675,7 @@ export function initHomeIntro(nav) {
   }, { capture: true });
 
   /* Indietro/Avanti del browser: istantanei, la sequenza si annulla. */
-  addEventListener('popstate', () => {
-    wallArmed = false;
-    if (run) abort(); else deriveState();
-  });
+  addEventListener('popstate', () => { if (run) abort(); else { syncHome(); deriveState(); } });
 
   /* Resize a metà sequenza (non il solo cambio di altezza delle barre del browser mobile): salta alla fine. */
   let lastW = innerWidth;
@@ -688,48 +684,10 @@ export function initHomeIntro(nav) {
     lastW = innerWidth;
   });
 
-  /* Ferma lo scroll a inizio "Chi sono". Su telefono (iPhone) scrollTo non ferma l'inerzia del dito, che
-     continua a spingere oltre: per un paio di fotogrammi la pagina viene resa non scorrevole, e questo
-     la ferma davvero. Senza, la Home sfarfalla sotto il muro finché l'inerzia dura. */
-  function pin(top) {
-    scrollTo({ top, behavior: 'instant' });
-    if (!coarseMq.matches || pinning) return;
-    pinning = true;
-    html.style.overflowY = 'hidden';
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      html.style.overflowY = '';
-      scrollTo({ top, behavior: 'instant' });
-      pinning = false;
-      deriveState();
-    }));
-  }
-
-  /* Muro per lo scroll che non passa dalla rotella (tasti, dito, inerzia): si ferma all'inizio di
-     "Chi sono". Vale finché lo scroll nasce da un gesto: l'inerzia conta fino a che gli eventi di scroll
-     continuano a ritmo di fotogramma, non per un tempo fisso. Il focus da tastiera (Shift+Tab verso la
-     Home) e le navigazioni del sito passano. */
-  addEventListener('scroll', () => {
-    if (run) return;
-    const now = performance.now();
-    if (inputLive(now)) scrollStream = true;
-    else if (now - lastScrollT > C.streamGapMs) scrollStream = false;
-    lastScrollT = now;
-    if (pinning) return;
-    const top = aboutTop();
-    if (scrollY >= top - 2) {
-      wallArmed = nav.current !== 'home';
-    } else if (wallArmed && !nav.isBusy() && scrollStream) {
-      pin(top);
-      deriveState();
-      return;
-    } else {
-      wallArmed = false;
-    }
-    deriveState();
-  }, { passive: true });
-
-  /* Sezione corrente cambiata da main.js (anche a fine go() senza nuovi eventi scroll). */
-  document.addEventListener('sectionchange', deriveState);
+  /* Home fuori dal flusso appena si è in "Chi sono" o oltre, e di nuovo dentro quando si va alla Home. */
+  addEventListener('scroll', () => { if (run) return; syncHome(); deriveState(); }, { passive: true });
+  document.addEventListener('sectionchange', () => { syncHome(); deriveState(); });
+  document.addEventListener('beforenav', (e) => { if (e.detail === 'home') showHome(); });
 
   deriveState();
 }
