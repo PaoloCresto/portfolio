@@ -212,3 +212,30 @@
 @media (orientation: portrait), (max-width: 699px) {
   .home-hint { bottom: calc(var(--u) * 48); width: calc(var(--u) * 640); font-size: max(11px, calc(var(--u) * 22)); letter-spacing: 0.2em; }
 }
+
+/* Passaggio Home -> Chi sono (home-intro.js): copia del triangolo che cresce sopra tutta la pagina.
+   Esiste solo durante la sequenza; il velo scuro la porta verso --c-ink mentre cresce. */
+.home-intro-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Niente will-change: così il browser ridisegna il bordo alla nuova scala invece di ingrandire i pixel. */
+.home-intro-shape {
+  position: absolute;
+}
+.home-intro-shape img,
+.home-intro-veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.home-intro-veil {
+  background: var(--c-ink);
+  -webkit-mask: url("../../img/logo/triangle-solid.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("../../img/logo/triangle-solid.svg") 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+}

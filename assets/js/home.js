@@ -50,6 +50,10 @@ const DRIFT = {
 const stage = document.querySelector('.home-stage');
 const section = document.getElementById('home');
 
+/* Accesso alla scena per la sequenza Home -> Chi sono (home-intro.js).
+   Con takeover attivo la deriva continua a contare il tempo ma non muove nulla: comanda la sequenza. */
+export const homeScene = { ready: false, takeover: false };
+
 if (stage && section) {
   const svg = stage.querySelector('.home-lines');
   const triangle = stage.querySelector('.home-triangle');
@@ -193,7 +197,7 @@ if (stage && section) {
     pills.forEach((p) => {
       if (!p.frozen) p.time += dt;
     });
-    render();
+    if (!homeScene.takeover) render();
     rafId = requestAnimationFrame(frame);
   }
 
@@ -212,7 +216,7 @@ if (stage && section) {
       if (rafId) cancelAnimationFrame(rafId);
       rafId = 0;
       pills.forEach((p) => { p.el.style.willChange = ''; });
-      render();
+      if (!homeScene.takeover) render();
     }
   }
 
@@ -223,7 +227,7 @@ if (stage && section) {
     requestAnimationFrame(() => {
       resizePending = false;
       measure();
-      render();
+      if (!homeScene.takeover) render();
     });
   }
 
@@ -253,6 +257,23 @@ if (stage && section) {
   createPaths();
   measure();
   render();
+
+  Object.assign(homeScene, {
+    ready: true,
+    stage,
+    section,
+    svg,
+    triangle,
+    pills,
+    isMobile: () => mobileMq.matches,
+    unit: () => unit,
+    tri: () => tri,
+    measure,
+    render,
+    offsetFor,
+    /* Ricalcola solo le linee con le posizioni correnti (p.dx, p.dy) scelte dalla sequenza. */
+    renderPaths: () => pills.forEach((p) => p.path.setAttribute('d', buildPath(p, layout.lines[p.key]))),
+  });
 
   new ResizeObserver(onResize).observe(stage);
   mobileMq.addEventListener('change', onResize);

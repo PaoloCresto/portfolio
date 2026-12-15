@@ -1,5 +1,7 @@
 /* Navigazione tra le sezioni: salto con transizione "iride", hash, voce attiva, menu mobile. */
 
+import { initHomeIntro } from './home-intro.js';
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const sections = [...document.querySelectorAll('main > section[id]')];
 const ids = new Set(sections.map((s) => s.id));
@@ -40,6 +42,7 @@ function setCurrent(id) {
     if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
+  document.dispatchEvent(new CustomEvent('sectionchange', { detail: id }));
 }
 
 function focusHeading(section) {
@@ -181,3 +184,13 @@ window.addEventListener('popstate', route);
 
 if (skillsSection) skillsSection.querySelectorAll('.sk-view').forEach((v) => { v.inert = v.dataset.view !== 'overview'; });
 if (location.hash.length > 1) route(); else setCurrent(sections[0].id);
+
+/* Passaggio animato Home <-> Chi sono: riceve solo ciò che le serve della navigazione. */
+initHomeIntro({
+  get current() { return current; },
+  isBusy: () => busy,
+  setJumping: (v) => { jumping = v; },
+  setCurrent,
+  focusHeading,
+  hashFor,
+});
