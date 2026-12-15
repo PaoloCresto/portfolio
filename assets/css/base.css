@@ -44,6 +44,11 @@ img, svg { display: block; }
   outline-offset: 3px;
 }
 
+/* I titoli ricevono il focus da codice dopo ogni salto di sezione (per gli screen reader), non sono controlli:
+   senza questa regola il browser vi disegna attorno il riquadro bianco della tastiera. */
+h1[tabindex='-1']:focus-visible,
+h2[tabindex='-1']:focus-visible { outline: none; }
+
 /* Sezione: alta almeno quanto lo schermo, può crescere se i testi lo richiedono. */
 .section {
   position: relative;
