@@ -3,6 +3,7 @@
 
 const TARGETS = {
   about: '.about-title, .about-text, .about-cta--desktop, .about-media',
+  services: '.sv-title, .sv-list',
   skills: '.sk-card',
   projects: '.pj-title, .pj-filters, .pj-scroller, .pj-bar',
   experiences: '.xp-title, .xp-bubbles',

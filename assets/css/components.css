@@ -35,14 +35,14 @@
 /* Icone dello sprite: altezza dal contesto, larghezza dall'aspetto del glifo. */
 .ic { display: block; fill: currentColor; flex: none; }
 
-/* Barra di navigazione (7 icone). Misure in unità --s, impostate dalla sezione:
+/* Barra di navigazione (8 icone). Misure in unità --s, impostate dalla sezione:
    --nx/--ny posizione, --np passo, --nh altezza icona, --nr-y/--nr-h linea. */
 .site-nav {
   position: absolute;
   left: calc(var(--s) * var(--nx));
   top: calc(var(--s) * var(--ny));
   display: grid;
-  grid-template-columns: repeat(7, calc(var(--s) * var(--np)));
+  grid-template-columns: repeat(8, calc(var(--s) * var(--np)));
   height: calc(var(--s) * (var(--nr-y) + 12));
   color: var(--nav-color, var(--c-mute));
   z-index: 5;
