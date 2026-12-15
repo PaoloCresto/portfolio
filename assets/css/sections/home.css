@@ -104,6 +104,7 @@
 .home-pill[data-pill="contacts"]       { --x: 82;   --y: 292; --w: 241; --h: 70; }
 .home-pill[data-pill="projects"]       { --x: 995;  --y: 508; --w: 242; --h: 70; }
 .home-pill[data-pill="experiences"]    { --x: 230;  --y: 545; --w: 242; --h: 69; }
+.home-pill[data-pill="services"]       { --x: 540;  --y: 655; --w: 242; --h: 69; }
 
 /* Triangolo centrale */
 .home-triangle {
@@ -182,6 +183,7 @@
   .home-pill[data-pill="skills"]         { --x: 487; --y: 490;  --w: 241; --h: 69; }
   .home-pill[data-pill="experiences"]    { --x: 74;  --y: 1012; --w: 242; --h: 69; }
   .home-pill[data-pill="projects"]       { --x: 487; --y: 958;  --w: 241; --h: 70; }
+  .home-pill[data-pill="services"]       { --x: 284; --y: 1150; --w: 242; --h: 69; }
   .home-triangle {
     left: calc(var(--u) * 321);
     top: calc(var(--u) * 676);

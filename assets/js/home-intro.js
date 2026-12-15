@@ -29,7 +29,7 @@ export const INTRO = {
     open: [2600, 3400], //    le pillole tornano al loro posto (raccordo con la deriva)
     total: 3400,
   },
-  ringRadius: { desktop: 250, mobile: 250 },
+  ringRadius: { desktop: 265, mobile: 250 }, // desktop 265: con sei pillole a 60° sotto i 262u due vicine si toccano
   orbitScale: { desktop: 1, mobile: 0.8 }, // su mobile le pillole stringono per non toccare il lato del triangolo
   stageMargin: 24, //          distanza minima delle pillole dai bordi della stage durante i movimenti
   convergeScale: 0.15,

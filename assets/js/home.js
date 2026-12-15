@@ -21,6 +21,7 @@ const LAYOUTS = {
       contacts:       { exit: 'bottom', enter: 'left',   port: 0.46 },
       experiences:    { exit: 'top',    enter: 'left',   port: 0.69 },
       projects:       { exit: 'left',   enter: 'bottom', port: 0.58 },
+      services:       { exit: 'top',    enter: 'bottom', port: 'pill' },
     },
   },
   mobile: {
@@ -34,6 +35,7 @@ const LAYOUTS = {
       skills:         { exit: 'bottom', enter: 'right',  port: 0.55 },
       experiences:    { exit: 'top',    enter: 'left',   port: 0.84 },
       projects:       { exit: 'top',    enter: 'right',  port: 0.69 },
+      services:       { exit: 'top',    enter: 'bottom', port: 'pill' },
     },
   },
 };
@@ -45,6 +47,7 @@ const DRIFT = {
   contacts:       { tx: 9,  ty: 12, px: 4.1, py: 2.9 },
   projects:       { tx: 15, ty: 11, px: 1.7, py: 5.2 },
   experiences:    { tx: 12, ty: 17, px: 3.4, py: 0.8 },
+  services:       { tx: 14, ty: 13, px: 5.6, py: 3.7 },
 };
 
 const stage = document.querySelector('.home-stage');
