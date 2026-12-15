@@ -15,13 +15,13 @@ function hashFor(id) {
 }
 
 /* Cambia stato di Competenze con dissolvenza (View Transitions) e animazione ridotta se richiesto. */
-function setSkillsState(state) {
+function setSkillsState(state, instant) {
   if (!skillsSection || skillsSection.dataset.state === state) return;
   const apply = () => {
     skillsSection.dataset.state = state;
     skillsSection.querySelectorAll('.sk-view').forEach((v) => { v.inert = v.dataset.view !== state; });
   };
-  if (document.startViewTransition && !reduced.matches) document.startViewTransition(apply);
+  if (document.startViewTransition && !reduced.matches && !instant) document.startViewTransition(apply);
   else apply();
 }
 const menu = document.getElementById('menu');
@@ -57,28 +57,73 @@ function jump(section, push, state) {
   focusHeading(section);
 }
 
-function irisFrom(x, y) {
-  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  const root = document.documentElement.style;
-  root.setProperty('--iris-x', `${x}px`);
-  root.setProperty('--iris-y', `${y}px`);
-  root.setProperty('--iris-r', `${Math.ceil(r)}px`);
-}
+/* Salto tra sezioni da click su icone, menu e pulsanti: la pagina fa un passo indietro di mezzo secondo,
+   nella direzione opposta alla meta, poi scorre fino alla sezione scelta. */
+const WINDUP_MS = 500;
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const mainEl = document.getElementById('main');
+let busy = false;
 
 function go(section, event, state) {
-  if (!document.startViewTransition || reduced.matches) {
+  const target = Math.round(section.getBoundingClientRect().top + scrollY);
+  const dist = target - scrollY;
+  if (reduced.matches || busy || !mainEl || !mainEl.animate || Math.abs(dist) < 2) {
     jump(section, true, state);
     return;
   }
-  const rect = event.target.closest('a, button')?.getBoundingClientRect();
-  const pointer = event.clientX || event.clientY;
-  const x = pointer ? event.clientX : rect ? rect.left + rect.width / 2 : innerWidth / 2;
-  const y = pointer ? event.clientY : rect ? rect.top + rect.height / 2 : innerHeight / 2;
-  irisFrom(x, y);
+  busy = true;
   jumping = true;
-  html.classList.add('vt-iris');
-  const t = document.startViewTransition(() => jump(section, true, state));
-  t.finished.finally(() => { jumping = false; html.classList.remove('vt-iris'); });
+  const snap = html.style.scrollSnapType;
+  html.style.scrollSnapType = 'none';
+  const px = Math.min(innerHeight * 0.08, 90) * (dist > 0 ? 1 : -1);
+  let raf = 0;
+  let back = null;
+
+  const cleanup = () => {
+    cancelAnimationFrame(raf);
+    ['wheel', 'touchstart', 'keydown'].forEach((t) => removeEventListener(t, abort));
+    windup.cancel();
+    if (back) back.cancel();
+    html.style.scrollSnapType = snap;
+    busy = false;
+    jumping = false;
+  };
+  const finish = () => {
+    cleanup();
+    jump(section, true, state);
+  };
+  /* Se la persona scorre o preme un tasto durante il movimento, si ferma e lascia fare a lei. */
+  const abort = () => {
+    cleanup();
+    const here = sections.find((x) => { const r = x.getBoundingClientRect(); return r.top <= innerHeight / 2 && r.bottom > innerHeight / 2; });
+    if (here) { setCurrent(here.id); history.replaceState(null, '', hashFor(here.id)); }
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, abort, { once: true, passive: true }));
+
+  const windup = mainEl.animate(
+    [{ transform: 'translateY(0)' }, { transform: `translateY(${px}px)` }],
+    { duration: WINDUP_MS, easing: 'cubic-bezier(0.33, 0, 0.2, 1)', fill: 'forwards' }
+  );
+  windup.finished.then(() => {
+    if (!busy) return;
+    if (section.id === 'skills') setSkillsState(state || 'overview', true);
+    back = mainEl.animate(
+      [{ transform: `translateY(${px}px)` }, { transform: 'translateY(0)' }],
+      { duration: 450, easing: 'cubic-bezier(0.2, 0.6, 0.2, 1)' }
+    );
+    windup.cancel();
+    const from = scrollY;
+    const to = Math.round(section.getBoundingClientRect().top + scrollY);
+    const ms = Math.min(1400, 650 + (Math.abs(to - from) / innerHeight) * 110);
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / ms);
+      scrollTo({ top: from + (to - from) * easeInOut(p), behavior: 'instant' });
+      if (p < 1) raf = requestAnimationFrame(step);
+      else finish();
+    };
+    raf = requestAnimationFrame(step);
+  }, () => {});
 }
 
 document.addEventListener('click', (event) => {
