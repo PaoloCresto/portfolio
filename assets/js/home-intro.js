@@ -53,7 +53,7 @@ export const INTRO = {
     wheelGapMs: 120, //       pausa oltre cui un evento rotella è un gesto nuovo
     guardMs: 400, //          dopo una sequenza si ignora l'inerzia per questo tempo
     topTolerance: 4, //       px di tolleranza per "inizio della Home" e "inizio di Chi sono"
-    touchMomentumMs: 2000, // dopo il distacco del dito lo scroll per inerzia conta ancora come gesto
+    streamGapMs: 150, //      l'inerzia dura finché gli eventi di scroll arrivano con pause più brevi di così
     keyScrollMs: 1000, //     idem dopo un tasto di scorrimento
   },
 };
@@ -549,11 +549,13 @@ export function initHomeIntro(nav) {
   let lastKeyT = -1e9;
   let lastWheelT = -1e9;
   let touchActive = false;
-  let lastTouchEnd = -1e9;
-  const recentScrollInput = (now) => touchActive
+  let scrollStream = false; //   lo scroll in corso nasce da un gesto (dito, rotella, tasto), inerzia compresa
+  let lastScrollT = -1e9;
+  let pinning = false;
+  const coarseMq = matchMedia('(pointer: coarse)');
+  const inputLive = (now) => touchActive
     || now - lastWheelT < 250
-    || now - lastKeyT < C.keyScrollMs
-    || now - lastTouchEnd < C.touchMomentumMs;
+    || now - lastKeyT < C.keyScrollMs;
 
   /* Rotella: un gesto nuovo dopo una pausa o quando la spinta cresce; l'inerzia non conta. */
   const wheel = { lastT: -1e9, lastAbs: 0, dir: 0, acc: 0, consumed: false };
@@ -622,7 +624,7 @@ export function initHomeIntro(nav) {
       if (touch.from === 'about' && !touch.fired && vertical && -dy >= C.touchThreshold && canStart()) { touch.fired = true; start('back'); }
     }
   }, { passive: false });
-  const touchEnd = (e) => { if (!e.touches.length) { touchActive = false; lastTouchEnd = performance.now(); } };
+  const touchEnd = (e) => { if (!e.touches.length) touchActive = false; };
   addEventListener('touchend', touchEnd, { passive: true });
   addEventListener('touchcancel', touchEnd, { passive: true });
 
@@ -686,15 +688,39 @@ export function initHomeIntro(nav) {
     lastW = innerWidth;
   });
 
-  /* Muro per lo scroll che non passa dalla rotella (tasti, inerzia del touch): si ferma all'inizio di
-     "Chi sono". Il focus da tastiera (Shift+Tab verso la Home) e le navigazioni del sito passano. */
+  /* Ferma lo scroll a inizio "Chi sono". Su telefono (iPhone) scrollTo non ferma l'inerzia del dito, che
+     continua a spingere oltre: per un paio di fotogrammi la pagina viene resa non scorrevole, e questo
+     la ferma davvero. Senza, la Home sfarfalla sotto il muro finché l'inerzia dura. */
+  function pin(top) {
+    scrollTo({ top, behavior: 'instant' });
+    if (!coarseMq.matches || pinning) return;
+    pinning = true;
+    html.style.overflowY = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      html.style.overflowY = '';
+      scrollTo({ top, behavior: 'instant' });
+      pinning = false;
+      deriveState();
+    }));
+  }
+
+  /* Muro per lo scroll che non passa dalla rotella (tasti, dito, inerzia): si ferma all'inizio di
+     "Chi sono". Vale finché lo scroll nasce da un gesto: l'inerzia conta fino a che gli eventi di scroll
+     continuano a ritmo di fotogramma, non per un tempo fisso. Il focus da tastiera (Shift+Tab verso la
+     Home) e le navigazioni del sito passano. */
   addEventListener('scroll', () => {
     if (run) return;
+    const now = performance.now();
+    if (inputLive(now)) scrollStream = true;
+    else if (now - lastScrollT > C.streamGapMs) scrollStream = false;
+    lastScrollT = now;
+    if (pinning) return;
     const top = aboutTop();
     if (scrollY >= top - 2) {
       wallArmed = nav.current !== 'home';
-    } else if (wallArmed && !nav.isBusy() && recentScrollInput(performance.now())) {
-      scrollTo({ top, behavior: 'instant' });
+    } else if (wallArmed && !nav.isBusy() && scrollStream) {
+      pin(top);
+      deriveState();
       return;
     } else {
       wallArmed = false;
